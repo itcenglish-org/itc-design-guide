@@ -1,0 +1,146 @@
+/*!
+ * ITC Design Guide — Tokens
+ * CSS 변수와 브랜드 테마. <html data-brand="school|college">로 테마 전환 (기본: ITC영어).
+ * Source of truth: DESIGN-ITC.md · https://github.com/itcenglish-org/itc-design-guide
+ */
+
+:root {
+  /* ── 브랜드 원색 (공식 컬러가이드) ── */
+  --itc-brand-sky: #00aaff;
+  --itc-brand-green: #63bd46;
+  --itc-brand-orange: #ffaa00;
+  --itc-brand-blue: #0182ea;
+  --itc-brand-gray: #4d4d4d;
+
+  --itc-school-primary: #006581;
+  --itc-school-primary-light: #0584a4;
+  --itc-school-primary-dark: #004b5e;
+  --itc-college-primary: #893e4b;
+  --itc-college-primary-light: #b44f57;
+  --itc-college-primary-dark: #612839;
+  --itc-interp-secondary: #ff9e00;
+  --itc-interp-secondary-light: #ffcb00;
+  --itc-interp-secondary-dark: #ea6d3d;
+
+  /* ── 테마 역할 색 (컴포넌트는 이 이름만 참조) — 기본: ITC영어 ── */
+  --itc-primary: #0077d9;
+  --itc-primary-active: #0068c4;
+  --itc-primary-tint: #e6f6ff;
+  --itc-on-primary: #ffffff;
+  --itc-brand-band: #0182ea;
+  --itc-accent: #ffaa00;
+  --itc-accent-active: #f29900;
+  --itc-on-accent: #1f1f1f;
+  --itc-cta-radius: 9999px;
+
+  /* 아이콘 박스 · 장식 도형 (테마별) */
+  --itc-tint-1: #e6f6ff;
+  --itc-tint-1-ink: #0068c4;
+  --itc-tint-2: #eef8ea;
+  --itc-tint-2-ink: #2f7d1f;
+  --itc-tint-3: #fff6e5;
+  --itc-tint-3-ink: #9a5b00;
+  --itc-deco-1: #00aaff;
+  --itc-deco-2: #63bd46;
+  --itc-deco-3: #ffaa00;
+
+  /* ── 서피스 · 텍스트 ── */
+  --itc-canvas: #ffffff;
+  --itc-canvas-soft: #f5f7fa;
+  --itc-hairline: #e5e8eb;
+  --itc-hairline-strong: #d1d6db;
+  --itc-ink: #1f1f1f;
+  --itc-ink-secondary: #4d4d4d;
+  --itc-ink-muted: #6b6b6b;
+  --itc-ink-faint: #9e9e9e;
+
+  /* ── 시맨틱 ── */
+  --itc-success: #2f7d1f;
+  --itc-warning: #9a5b00;
+  --itc-error: #c9252d;
+  --itc-info: #0068c4;
+  --itc-green-tint: #eef8ea;
+  --itc-accent-tint: #fff6e5;
+  --itc-error-tint: #fdecec;
+
+  /* ── 모서리 ── */
+  --itc-radius-xs: 4px;
+  --itc-radius-sm: 6px;
+  --itc-radius-md: 8px;
+  --itc-radius-lg: 12px;
+  --itc-radius-xl: 16px;
+  --itc-radius-xxl: 24px;
+  --itc-radius-full: 9999px;
+
+  /* ── 여백 ── */
+  --itc-space-xxs: 4px;
+  --itc-space-xs: 8px;
+  --itc-space-sm: 12px;
+  --itc-space-md: 16px;
+  --itc-space-lg: 24px;
+  --itc-space-xl: 32px;
+  --itc-space-xxl: 48px;
+  --itc-space-xxxl: 64px;
+  --itc-section-sm: 64px;
+  --itc-section: 96px;
+  --itc-section-lg: 120px;
+  --itc-container: 1200px;
+  --itc-container-narrow: 800px;
+
+  /* ── 그림자 · 포커스 ── */
+  --itc-shadow-1: 0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.04);
+  --itc-shadow-2: 0 4px 12px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.08);
+  --itc-shadow-3: 0 24px 64px rgba(0,0,0,.16);
+  --itc-focus-ring: 0 0 0 3px rgba(0,170,255,.35);
+
+  /* ── 글꼴 · 모션 ── */
+  --itc-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --itc-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --itc-ease: 150ms ease-out;
+}
+
+/* ITC통역스쿨 */
+[data-brand="school"] {
+  --itc-primary: #006581;
+  --itc-primary-active: #004b5e;
+  --itc-primary-tint: #e6f2f5;
+  --itc-brand-band: #0584a4;
+  --itc-accent: #ff9e00;
+  --itc-accent-active: #ea6d3d;
+  --itc-on-accent: #000000;
+  --itc-cta-radius: 8px;
+  --itc-focus-ring: 0 0 0 3px rgba(5,132,164,.35);
+  --itc-info: #004b5e;
+  --itc-tint-1: #e6f2f5;
+  --itc-tint-1-ink: #004b5e;
+  --itc-tint-2: #fff6e5;
+  --itc-tint-2-ink: #9a5b00;
+  --itc-tint-3: #f5f7fa;
+  --itc-tint-3-ink: #4d4d4d;
+  --itc-deco-1: #0584a4;
+  --itc-deco-2: #ffcb00;
+  --itc-deco-3: #ff9e00;
+}
+
+/* ITC통역대학 */
+[data-brand="college"] {
+  --itc-primary: #893e4b;
+  --itc-primary-active: #612839;
+  --itc-primary-tint: #f6ecee;
+  --itc-brand-band: #b44f57;
+  --itc-accent: #ff9e00;
+  --itc-accent-active: #ea6d3d;
+  --itc-on-accent: #000000;
+  --itc-cta-radius: 8px;
+  --itc-focus-ring: 0 0 0 3px rgba(180,79,87,.35);
+  --itc-info: #612839;
+  --itc-tint-1: #f6ecee;
+  --itc-tint-1-ink: #612839;
+  --itc-tint-2: #fff6e5;
+  --itc-tint-2-ink: #9a5b00;
+  --itc-tint-3: #f5f7fa;
+  --itc-tint-3-ink: #4d4d4d;
+  --itc-deco-1: #b44f57;
+  --itc-deco-2: #ffcb00;
+  --itc-deco-3: #ff9e00;
+}

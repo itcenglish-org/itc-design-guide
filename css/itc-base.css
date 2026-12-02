@@ -1,0 +1,88 @@
+/*!
+ * ITC Design Guide — Base
+ * 본문 기본값, 아이콘, 타이포그래피 유틸리티(.t-*). Pretendard는 HTML <link>로 불러온다.
+ * Source of truth: DESIGN-ITC.md · https://github.com/itcenglish-org/itc-design-guide
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  font-family: var(--itc-font);
+  color: var(--itc-ink);
+  background: var(--itc-canvas);
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+img { display:block; max-width:100%; }
+svg.i {
+  width:24px;
+  height:24px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.75;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex:none;
+}
+.tnum { font-variant-numeric:tabular-nums; }
+.t-display-1 {
+  font-size:56px;
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:-1.4px;
+}
+.t-display-2 {
+  font-size:48px;
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:-1.2px;
+}
+.t-h1 {
+  font-size:40px;
+  font-weight:700;
+  line-height:1.3;
+  letter-spacing:-.8px;
+}
+.t-h2 {
+  font-size:32px;
+  font-weight:700;
+  line-height:1.35;
+  letter-spacing:-.64px;
+}
+.t-h3 {
+  font-size:24px;
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:-.36px;
+}
+.t-title {
+  font-size:20px;
+  font-weight:600;
+  line-height:1.45;
+  letter-spacing:-.2px;
+}
+.t-body-lg {
+  font-size:18px;
+  line-height:1.65;
+  letter-spacing:-.18px;
+}
+.t-body-md {
+  font-size:16px;
+  line-height:1.65;
+  letter-spacing:-.16px;
+}
+.t-body-sm {
+  font-size:14px;
+  line-height:1.6;
+  letter-spacing:-.14px;
+}
+.t-caption { font-size:13px; line-height:1.5; }
+.t-eyebrow {
+  font-size:13px;
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:.2px;
+}

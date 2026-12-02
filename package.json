@@ -1,0 +1,19 @@
+{
+  "name": "itc-design-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ITC영어 · ITC통역스쿨 · ITC통역대학 웹 디자인 가이드 (DESIGN-ITC.md, CSS 토큰, 로고, 미리보기)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --no-zip && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/itcenglish-org/itc-design-guide.git"
+  }
+}
