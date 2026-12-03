@@ -16,6 +16,11 @@ logos:
   itc-interpretation-college-white: "assets/logos/itc-interpretation-college_logo_white.png"
   color-guide: "assets/color-guide.jpg"                                    # 공식 컬러가이드 원본
 
+# ─── 사업자 표기 (푸터) — 사이트를 운영하는 주체에 따라 다르다. 본문 `footer` 규칙 참고 ───
+business:
+  hq-name: "(주)아이티씨교육"     # 본사가 운영하는 사이트
+  branch-name: "ITC영어 ○○점"     # 지점(개인사업자)이 운영하는 사이트 — (주)를 붙이지 않는다
+
 colors:
   # ITC영어 (기본 테마) — 브랜드 원색
   brand-sky: "#00aaff"          # 심볼 상단 · 워드마크 '영어'
@@ -433,7 +438,7 @@ ITC는 **3개 브랜드 패밀리**로 운영된다:
 | **ITC통역스쿨** | 전문 · 신뢰 | 틸 `{colors.school-primary}` | 방패형 엠블럼(지구 + 월계수) + 워드마크 |
 | **ITC통역대학** | 권위 · 아카데믹 | 버건디 `{colors.college-primary}` | 방패형 엠블럼(지구 + 월계수) + 워드마크 |
 
-세 브랜드는 **같은 레이아웃 · 타이포 · 간격 · 컴포넌트**를 공유하고, 프론트매터의 `themes:`에 정의된 토큰(primary, primary-active, brand-band, accent, logo, cta-shape)만 교체한다. 특별한 지시가 없으면 ITC영어 테마를 기본으로 사용한다.
+세 브랜드는 **같은 레이아웃 · 타이포 · 간격 · 컴포넌트**를 공유하고, 프론트매터의 `themes:`에 정의된 토큰(primary, primary-active, brand-band, accent, logo, cta-shape)만 교체한다. 기본은 항상 ITC영어 테마이고, 통역스쿨 · 통역대학 테마는 요청에 그 브랜드 이름이 명시된 경우에만 쓴다. 내용이 통역 · 번역 관련이어도 브랜드 이름이 없으면 ITC영어로 만든다.
 
 **Key Characteristics:**
 - 흰 `{colors.canvas}` 기반, 섹션 구분은 연한 `{colors.canvas-soft}` 밴드와 넉넉한 여백으로
@@ -751,6 +756,16 @@ font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFon
 
 **`footer`** — 사이트 푸터
 - `{colors.canvas-soft}` 배경, 패딩 64px 24px, `{colors.ink-muted}` `{typography.caption}`. 로고 → 링크 컬럼 → 사업자 정보 · 고객센터 · 약관 링크(개인정보처리방침은 `{colors.ink}` 600으로 강조).
+- **사업자 정보는 그 사이트를 운영하는 사업자 명의로 쓴다.** 본사 사이트와 지점 사이트의 표기가 다르다.
+
+| 운영 주체 | 상호 | 대표자 · 사업자등록번호 · 주소 · 연락처 | 저작권 표기 |
+|---|---|---|---|
+| 본사 | `{business.hq-name}` — (주)아이티씨교육 | 본사 정보 | `© (주)아이티씨교육. All rights reserved.` |
+| 지점 (개인사업자) | `{business.branch-name}` — 예: ITC영어 강남점. `(주)`를 붙이지 않는다 | 지점장(대표자) · 지점 사업자등록번호 · 지점 주소 · 지점 연락처 | `© ITC영어 ○○점. All rights reserved.` |
+
+- 요청에 본사 사이트인지 지점 사이트인지 없으면 **푸터를 만들기 전에 사용자에게 묻는다.** 지점이면 지점명과 사업자 정보도 함께 묻는다.
+- 사업자 정보를 지어내지 않는다. 사용자가 주지 않은 값은 `[대표자명]` · `[사업자등록번호]` · `[주소]` · `[고객센터 번호]` 같은 빈칸으로 두고, 채워야 할 항목을 사용자에게 알려준다.
+- `(주)ITC`처럼 실제 상호가 아닌 이름을 쓰지 않는다.
 
 ### Examples (illustrative)
 
@@ -802,7 +817,7 @@ font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFon
 ## Do's and Don'ts
 
 ### Do
-- 특별한 지시가 없으면 **ITC영어 테마**를 기본으로 쓰고, 통역 브랜드 작업 시 `themes:`의 토큰만 교체한다.
+- 기본은 항상 **ITC영어 테마**를 쓴다. 요청에 ITC통역스쿨 · ITC통역대학 브랜드 이름이 명시된 경우에만 `themes:`의 토큰을 교체한다 (주제가 통역이라는 이유만으로 바꾸지 않는다).
 - `{colors.primary}`는 버튼 · 링크 · 선택 상태 같은 **액션**에만 쓴다.
 - 전환 CTA(레벨테스트, 상담 신청)에는 `button-accent`를 쓰되 한 화면에 하나만 둔다.
 - 심볼 3색(`{colors.brand-sky}`, `{colors.brand-green}`, `{colors.brand-orange}`)은 아이콘 · 일러스트 · 배지 · 틴트 배경에서 브랜드 개성을 담당하게 한다.
@@ -810,6 +825,7 @@ font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFon
 - 섹션은 여백과 `{colors.canvas}` / `{colors.canvas-soft}` 교차로 구분한다.
 - 로고는 `assets/logos/`의 제공 파일만, 배경에 맞는 버전(기본/화이트)으로 쓴다.
 - 대비 기준 WCAG AA(본문 4.5:1, 큰 글자 3:1)를 지킨다.
+- 푸터 사업자 정보는 운영 주체(본사 `(주)아이티씨교육` / 지점 `ITC영어 ○○점`)에 맞춰 쓰고, 어느 쪽인지 모르면 먼저 묻는다.
 
 ### Don't
 - `{colors.brand-sky}`(#00aaff)나 `{colors.brand-orange}`(#ffaa00) 위에 흰 글자를 올리지 않는다 — 대비 미달.
@@ -820,6 +836,7 @@ font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFon
 - 본문을 600 이상 굵기로 쓰거나 16px보다 작게 쓰지 않는다 (캡션 · 메타 정보 제외).
 - `{colors.ink-faint}`를 읽어야 하는 정보에 쓰지 않는다.
 - 로고 색 변경, 늘이기, 그림자, 외곽선, 임의 재조합을 하지 않는다.
+- 상호 · 대표자 · 사업자등록번호 같은 사업자 정보를 지어내지 않는다. 지점 사이트에 본사 사업자 정보를 넣지 않는다.
 
 ## Quick Start (CSS)
 
