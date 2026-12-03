@@ -19,7 +19,7 @@ logos:
 # ─── 사업자 표기 (푸터) — 사이트를 운영하는 주체에 따라 다르다. 본문 `footer` 규칙 참고 ───
 business:
   hq-name: "(주)아이티씨교육"     # 본사가 운영하는 사이트
-  branch-name: "ITC영어 ○○점"     # 지점(개인사업자)이 운영하는 사이트 — (주)를 붙이지 않는다
+  branch-name: "ITC영어 XX점"     # 지점(개인사업자)이 운영하는 사이트 — (주)를 붙이지 않는다
 
 colors:
   # ITC영어 (기본 테마) — 브랜드 원색
@@ -761,7 +761,7 @@ font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFon
 | 운영 주체 | 상호 | 대표자 · 사업자등록번호 · 주소 · 연락처 | 저작권 표기 |
 |---|---|---|---|
 | 본사 | `{business.hq-name}` — (주)아이티씨교육 | 본사 정보 | `© (주)아이티씨교육. All rights reserved.` |
-| 지점 (개인사업자) | `{business.branch-name}` — 예: ITC영어 강남점. `(주)`를 붙이지 않는다 | 지점장(대표자) · 지점 사업자등록번호 · 지점 주소 · 지점 연락처 | `© ITC영어 ○○점. All rights reserved.` |
+| 지점 (개인사업자) | `{business.branch-name}` — 예: ITC영어 강남점. `(주)`를 붙이지 않는다 | 지점장(대표자) · 지점 사업자등록번호 · 지점 주소 · 지점 연락처 | `© ITC영어 XX점. All rights reserved.` |
 
 - 요청에 본사 사이트인지 지점 사이트인지 없으면 **푸터를 만들기 전에 사용자에게 묻는다.** 지점이면 지점명과 사업자 정보도 함께 묻는다.
 - 사업자 정보를 지어내지 않는다. 사용자가 주지 않은 값은 `[대표자명]` · `[사업자등록번호]` · `[주소]` · `[고객센터 번호]` 같은 빈칸으로 두고, 채워야 할 항목을 사용자에게 알려준다.
@@ -825,7 +825,7 @@ font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFon
 - 섹션은 여백과 `{colors.canvas}` / `{colors.canvas-soft}` 교차로 구분한다.
 - 로고는 `assets/logos/`의 제공 파일만, 배경에 맞는 버전(기본/화이트)으로 쓴다.
 - 대비 기준 WCAG AA(본문 4.5:1, 큰 글자 3:1)를 지킨다.
-- 푸터 사업자 정보는 운영 주체(본사 `(주)아이티씨교육` / 지점 `ITC영어 ○○점`)에 맞춰 쓰고, 어느 쪽인지 모르면 먼저 묻는다.
+- 푸터 사업자 정보는 운영 주체(본사 `(주)아이티씨교육` / 지점 `ITC영어 XX점`)에 맞춰 쓰고, 어느 쪽인지 모르면 먼저 묻는다.
 
 ### Don't
 - `{colors.brand-sky}`(#00aaff)나 `{colors.brand-orange}`(#ffaa00) 위에 흰 글자를 올리지 않는다 — 대비 미달.

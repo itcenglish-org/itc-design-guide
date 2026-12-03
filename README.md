@@ -27,7 +27,7 @@ https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드�
 
 짧게만 쓴 요청 — 내용은 에이전트가 짐작해서 채웁니다.
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 ○○ 랜딩 페이지를 만들어줘.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 XX 랜딩 페이지를 만들어줘.
 ```
 
 구체적으로 쓴 요청 — 실제 일정과 장소가 그대로 들어갑니다.
@@ -130,12 +130,12 @@ https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드�
 
 **지금 작업 중인 프로젝트에 적용**
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드를 이 프로젝트에 적용해줘. CSS와 로고를 프로젝트에 넣고 ○○ 화면을 가이드에 맞게 고쳐줘.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드를 이 프로젝트에 적용해줘. CSS와 로고를 프로젝트에 넣고 XX 화면을 가이드에 맞게 고쳐줘.
 ```
 
 **버전 고정**: 주소 뒤에 `/tree/v1.0.0`처럼 태그를 붙이면 그 버전 기준으로 작업합니다. (태그 목록: [Releases](https://github.com/itcenglish-org/itc-design-guide/releases))
 ```text
-https://github.com/itcenglish-org/itc-design-guide/tree/v1.0.0 의 ITC 디자인 가이드대로 ○○ 페이지를 만들어줘.
+https://github.com/itcenglish-org/itc-design-guide/tree/v1.0.0 의 ITC 디자인 가이드대로 XX 페이지를 만들어줘.
 ```
 
 > 인터넷에 접속하지 못하는 도구라면 아래 [다른 사용 방법](#다른-사용-방법)처럼 zip을 받아 첨부하세요.
@@ -179,7 +179,7 @@ git clone --depth 1 --branch vX.Y.Z https://github.com/itcenglish-org/itc-design
 
 ### 3. 운영 주체 확인 (푸터 사업자 정보)
 
-- 본사 사이트는 `(주)아이티씨교육`, 지점(개인사업자) 사이트는 `ITC영어 ○○점`과 그 지점의 사업자 정보를 쓴다. 지점에는 `(주)`를 붙이지 않는다.
+- 본사 사이트는 `(주)아이티씨교육`, 지점(개인사업자) 사이트는 `ITC영어 XX점`과 그 지점의 사업자 정보를 쓴다. 지점에는 `(주)`를 붙이지 않는다.
 - 요청에 본사인지 지점인지 없으면 **푸터를 만들기 전에 사용자에게 묻는다.** 지점이면 지점명과 대표자 · 사업자등록번호 · 주소 · 연락처도 묻는다.
 - 사업자 정보를 지어내지 않는다. 모르는 값은 `[대표자명]` 같은 빈칸으로 두고 채워야 할 항목을 알려준다. 자세한 규칙은 `DESIGN-ITC.md`의 `footer`.
 
