@@ -20,59 +20,87 @@ Claude(웹 검색 켠 채팅), Claude Code, Cursor, Codex 같은 AI 에이전트
 ### 요청 문장 기본 틀
 
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 [만들 것] 만들어줘. [날짜 · 시간 · 장소 · 신청 방법 같은 실제 내용]
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로
+[만들 것] 만들어줘.
+[날짜 · 시간 · 장소 · 신청 방법 같은 실제 내용]
 ```
 
 만들 것만 짧게 적으면 에이전트가 날짜 · 장소 · 문구를 짐작해서 채운 시안이 나옵니다. **실제로 들어갈 내용을 문장에 함께 적어 주세요.**
 
 짧게만 쓴 요청 — 내용은 에이전트가 짐작해서 채웁니다.
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 XX 랜딩 페이지를 만들어줘.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로
+XX 랜딩 페이지를 만들어줘.
 ```
 
 구체적으로 쓴 요청 — 실제 일정과 장소가 그대로 들어갑니다.
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 공개수업 초대 페이지 만들어줘. 일정은 2027년 1월 1일 오후 2시이고, 장소는 ITC영어 XX점이야.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로
+공개수업 초대 페이지 만들어줘.
+일정은 2027년 1월 1일 오후 2시이고, 장소는 ITC영어 XX점이야.
 ```
 
 ### 상황별 요청 예시
 
 예시의 날짜 · 장소 · 연락처는 실제 내용으로 바꿔 쓰세요. `XX점`은 지점 이름 자리이고, `02-000-0000`은 전화번호 자리입니다.
+예시 상자 오른쪽 위의 복사 버튼으로 복사해, 줄바꿈이 들어간 그대로 붙여넣으면 됩니다.
 
 **공개수업 · 설명회 초대 페이지**
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 공개수업 초대 페이지 만들어줘. 일정은 2027년 1월 1일(금) 오후 2시이고, 장소는 ITC영어 XX점이야. 수업 시간은 50분이고, 참석 신청은 전화(02-000-0000)로 받아.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로
+공개수업 초대 페이지 만들어줘.
+일정은 2027년 1월 1일(금) 오후 2시이고, 장소는 ITC영어 XX점이야.
+수업 시간은 50분이고, 참석 신청은 전화(02-000-0000)로 받아.
 ```
 
 **수강생 모집 · 개강 안내**
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 직장인 영어회화반 모집 페이지 만들어줘. 2027년 3월 2일(화) 개강이고, 수업은 매주 화 · 목 저녁 7시 30분부터 50분이야. 정원은 선착순 8명이고, 장소는 ITC영어 XX점, 상담 신청은 전화(02-000-0000)로 받아.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로
+직장인 영어회화반 모집 페이지 만들어줘.
+2027년 3월 2일(화) 개강이고, 수업은 매주 화 · 목 저녁 7시 30분부터 50분이야.
+정원은 선착순 8명이고, 장소는 ITC영어 XX점이야.
+상담 신청은 전화(02-000-0000)로 받아.
 ```
 
 **이벤트 페이지**
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 무료 레벨테스트 이벤트 페이지 만들어줘. 기간은 2027년 2월 1일부터 2월 28일까지이고, 레벨테스트를 받은 분께는 상담 후 맞춤 학습 계획을 드려. 신청 버튼은 카카오톡 채널로 연결할 건데 링크는 아직 없으니 빈칸으로 둬줘.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로
+무료 레벨테스트 이벤트 페이지 만들어줘.
+기간은 2027년 2월 1일부터 2월 28일까지야.
+레벨테스트를 받은 분께는 상담 후 맞춤 학습 계획을 드려.
+신청 버튼은 카카오톡 채널로 연결할 건데, 링크는 아직 없으니 빈칸으로 둬줘.
 ```
 
 **공지 · 안내문**
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 여름 휴원 안내 공지 페이지 만들어줘. 휴원 기간은 2027년 8월 2일(월)부터 8월 6일(금)까지이고, 8월 9일(월)부터 정상 수업해. 휴원 기간 문의는 카카오톡 채널로 받는다고 적어줘.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로
+여름 휴원 안내 공지 페이지 만들어줘.
+휴원 기간은 2027년 8월 2일(월)부터 8월 6일(금)까지야.
+8월 9일(월)부터 정상 수업해.
+휴원 기간 문의는 카카오톡 채널로 받는다고 적어줘.
 ```
 
 **상담 신청서 (입력 폼)**
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 무료 상담 신청 페이지 만들어줘. 이름, 연락처, 희망 상담 시간대(오전 · 오후 · 저녁), 문의 내용을 입력받고 맨 아래에 '상담 신청하기' 버튼을 달아줘.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로
+무료 상담 신청 페이지 만들어줘.
+이름, 연락처, 희망 상담 시간대(오전 · 오후 · 저녁), 문의 내용을 입력받고
+맨 아래에 '상담 신청하기' 버튼을 달아줘.
 ```
 > 만든 페이지만으로는 신청 내용이 어디에도 저장되지 않습니다. 실제로 신청을 받으려면 구글 폼 · 네이버 폼 주소를 알려 주고 버튼을 그 주소로 연결해 달라고 하거나, 홈페이지 담당자와 상의하세요.
 
 **홈페이지 배너**
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 홈페이지 메인 배너 만들어줘. 큰 문구는 '입이 기억하는 영어', 작은 문구는 '3월 신규반 모집 중'이고, '무료 레벨테스트 받기' 버튼을 넣어줘.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로
+홈페이지 메인 배너 만들어줘.
+큰 문구는 '입이 기억하는 영어', 작은 문구는 '3월 신규반 모집 중'이야.
+'무료 레벨테스트 받기' 버튼을 넣어줘.
 ```
 
 **이미 만든 페이지 검수 받기** (HTML 파일을 첨부하고)
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드 기준으로 첨부한 페이지를 검수하고, 가이드와 어긋난 부분을 고쳐줘.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드 기준으로
+첨부한 페이지를 검수하고, 가이드와 어긋난 부분을 고쳐줘.
 ```
 
 ### 요청에 넣으면 좋은 내용
@@ -118,24 +146,31 @@ ITC통역스쿨 · ITC통역대학 브랜드는 **그 브랜드 이름으로 내
 
 **ITC통역스쿨 브랜드로 만들 때**
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 ITC통역스쿨 브랜드로 통역 과정 설명회 안내 페이지 만들어줘. 일정은 2027년 2월 20일(토) 오후 3시이고, 장소는 XX 세미나실이야.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로
+ITC통역스쿨 브랜드로 통역 과정 설명회 안내 페이지 만들어줘.
+일정은 2027년 2월 20일(토) 오후 3시이고, 장소는 XX 세미나실이야.
 ```
 
 **ITC통역대학 브랜드로 만들 때**
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로 ITC통역대학 브랜드로 특강 안내 페이지 만들어줘. 일정은 2027년 3월 6일(토) 오전 10시이고, 주제는 '실전 순차통역 연습'이야.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로
+ITC통역대학 브랜드로 특강 안내 페이지 만들어줘.
+일정은 2027년 3월 6일(토) 오전 10시이고, 주제는 '실전 순차통역 연습'이야.
 ```
 
 ### 개발자용 요청
 
 **지금 작업 중인 프로젝트에 적용**
 ```text
-https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드를 이 프로젝트에 적용해줘. CSS와 로고를 프로젝트에 넣고 XX 화면을 가이드에 맞게 고쳐줘.
+https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드를
+이 프로젝트에 적용해줘.
+CSS와 로고를 프로젝트에 넣고 XX 화면을 가이드에 맞게 고쳐줘.
 ```
 
 **버전 고정**: 주소 뒤에 `/tree/v1.0.0`처럼 태그를 붙이면 그 버전 기준으로 작업합니다. (태그 목록: [Releases](https://github.com/itcenglish-org/itc-design-guide/releases))
 ```text
-https://github.com/itcenglish-org/itc-design-guide/tree/v1.0.0 의 ITC 디자인 가이드대로 XX 페이지를 만들어줘.
+https://github.com/itcenglish-org/itc-design-guide/tree/v1.0.0 의 ITC 디자인 가이드대로
+XX 페이지를 만들어줘.
 ```
 
 > 인터넷에 접속하지 못하는 도구라면 아래 [다른 사용 방법](#다른-사용-방법)처럼 zip을 받아 첨부하세요.
