@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
 ### Added
 - `assets/icons/`: Figma 'Icon_component'의 ITC 아이콘 39종 (24px, `currentColor`). `DESIGN-ITC.md`에 `icons:` 목록과 용도 · 크기 · 색 규칙, 미리보기에 아이콘 목록(누르면 SVG 복사)
 - `css/itc-fonts.css`: KoPub 돋움 · Gmarket Sans 불러오기 (jsDelivr, 커밋 고정). 합본 `itc.css`에도 포함
