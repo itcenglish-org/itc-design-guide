@@ -2,7 +2,7 @@
 
 **ITC영어** 브랜드의 **웹 디자인 가이드**입니다. ITC통역스쿨 · ITC통역대학 테마도 들어 있지만 요청할 때만 적용됩니다.
 AI 에이전트에 이 저장소 주소와 디자인할 내용을 함께 보내면 ITC 색 · 글꼴 · 로고 규칙에 맞춰 디자인해 줍니다.
-디자인 규칙 문서(`DESIGN-ITC.md`), CSS 토큰, 공식 로고, 미리보기 사이트를 한곳에서 버전 관리합니다.
+디자인 규칙 문서(`DESIGN-ITC.md`), CSS 토큰, 공식 로고 · 아이콘, 미리보기 사이트를 한곳에서 버전 관리합니다.
 
 - **저장소 주소**: `https://github.com/itcenglish-org/itc-design-guide` ← 에이전트에 이 주소를 붙여넣으세요
 - **미리보기**: https://itcenglish-org.github.io/itc-design-guide/
@@ -55,22 +55,24 @@ https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드�
 
 ### 브랜드 고르기
 
-**대부분은 브랜드를 적지 않아도 됩니다.** 브랜드 이름이 없으면 항상 **ITC영어**로 디자인합니다.
-ITC통역스쿨 · ITC통역대학 이름으로 내보내는 페이지일 때만 요청 문장에 브랜드 이름을 직접 적으세요.
+**대부분은 브랜드를 적지 않아도 됩니다.** 따로 적지 않으면 항상 **ITC영어**로 디자인합니다.
+통역스쿨 · 통역대학 테마는 요청 문장에 **'통역스쿨 브랜드' · '통역대학 브랜드'라고 '브랜드'까지 붙여 적었을 때만** 씁니다.
 
 | 브랜드 | 언제 쓰나 | 요청에 적을 말 | 생김새 |
 |---|---|---|---|
 | **ITC영어** (기본) | 본사 · 지점의 모든 페이지 | 적지 않아도 됨 | 블루, 웃는 말풍선 로고, 둥근 알약형 버튼 |
-| **ITC통역스쿨** | ITC통역스쿨 이름으로 내보낼 때만 | `ITC통역스쿨 브랜드로` | 틸(청록), 방패형 엠블럼 로고, 단정한 사각 버튼 |
-| **ITC통역대학** | ITC통역대학 이름으로 내보낼 때만 | `ITC통역대학 브랜드로` | 버건디(자주), 방패형 엠블럼 로고, 단정한 사각 버튼 |
+| **ITC통역스쿨** | ITC통역스쿨 이름으로 내보낼 때만 | `통역스쿨 브랜드로` | 틸(청록), 방패형 엠블럼 로고, 단정한 사각 버튼 |
+| **ITC통역대학** | ITC통역대학 이름으로 내보낼 때만 | `통역대학 브랜드로` | 버건디(자주), 방패형 엠블럼 로고, 단정한 사각 버튼 |
 
-- **내용이 통역 · 번역 관련이어도 브랜드 이름을 적지 않으면 ITC영어로 디자인합니다.** 예: "통역 입문 특강 안내 페이지를 디자인해줘" → ITC영어
+- **'ITC 통역스쿨' · 'ITC 통역대학'은 ITC영어 안의 과정 이름이기도 합니다.** 그래서 이름만 적으면 ITC영어로 디자인합니다. 예: "ITC 통역스쿨 12단계 커리큘럼 안내 페이지를 디자인해줘" → ITC영어
+- 내용이 통역 · 번역 관련이어도 마찬가지입니다. 예: "통역 입문 특강 안내 페이지를 디자인해줘" → ITC영어
 - 한 페이지에는 한 브랜드만 씁니다. 세 브랜드의 로고 · 색을 섞지 않습니다.
+- 미리보기 사이트에는 ITC영어만 보입니다.
 
 **프롬프트 예시**
 ```text
 https://github.com/itcenglish-org/itc-design-guide 의 ITC 디자인 가이드대로
-ITC통역대학 브랜드로 설명회 안내 페이지를 디자인해줘.
+통역대학 브랜드로 설명회 안내 페이지를 디자인해줘.
 ```
 
 ## 에이전트 작업 지침
@@ -91,10 +93,13 @@ GitHub 페이지 요약만 보고 작업하지 않는다. **`DESIGN-ITC.md` 원�
 | 파일 | 내용 |
 |---|---|
 | `DESIGN-ITC.md` | **필수.** 토큰 + 규칙 전체 |
-| `css/itc-tokens.css` | CSS 변수(`--itc-*`) + 브랜드 테마 |
-| `css/itc-base.css` | 본문 기본값 · 타이포 유틸리티(`.t-*`) |
-| `css/itc-components.css` | 버튼 · 배지 · 입력 · 카드 · 말풍선 등 |
+| `css/itc-fonts.css` | 글꼴 불러오기 (KoPub 돋움 · 포스터용 Gmarket Sans) |
+| `css/itc-tokens.css` | CSS 변수(`--itc-*`) + 브랜드 테마 + 커리큘럼 단계 · 과정색 |
+| `css/itc-base.css` | 본문 기본값 · 아이콘(`svg.i`) · 타이포 유틸리티(`.t-*`) |
+| `css/itc-components.css` | 버튼 · 배지 · 입력 · 카드 · 말풍선 · 커리큘럼 맵(`.cm-*`) 등 |
 | `assets/logos/*.png` | 공식 로고 9종 — 파일명과 용도는 `DESIGN-ITC.md`의 `logos:` 참고 |
+| `assets/icons/*.svg` | ITC 아이콘 39종 — 이름과 용도는 `DESIGN-ITC.md`의 `icons:` · Iconography 참고 |
+| `assets/characters/*.png` | 대표 캐릭터 — 넣기 전에 사용자에게 먼저 묻는다 (`DESIGN-ITC.md` Characters) |
 
 셸을 쓸 수 있으면 임시 폴더에 통째로 받는 편이 간단하다. 사용자 프로젝트 안에 clone하지 말고, 필요한 파일만 복사한다.
 
@@ -106,10 +111,11 @@ git clone --depth 1 --branch vX.Y.Z https://github.com/itcenglish-org/itc-design
 ### 2. 브랜드 정하기 — 기본은 ITC영어
 
 - **기본은 항상 ITC영어**(기본 테마, `data-brand` 없음).
-- ITC통역스쿨 · ITC통역대학 테마는 **사용자가 요청 문장에 그 브랜드 이름(ITC통역스쿨 / ITC통역대학, 'ITC'를 뺀 통역스쿨 / 통역대학 포함)을 직접 적은 경우에만** 쓴다.
+- ITC통역스쿨 · ITC통역대학 테마는 **요청 문장에 '통역스쿨 브랜드' · '통역대학 브랜드'('ITC통역스쿨 브랜드' 등 포함)처럼 '브랜드'라는 말이 붙어 있을 때만** 쓴다.
   - ITC통역스쿨은 `<html data-brand="school">`, ITC통역대학은 `<html data-brand="college">`. 디자인만 할 때는 `DESIGN-ITC.md` `themes:`의 해당 토큰으로 바꿔 쓴다.
-- 내용으로 브랜드를 추측하지 않는다. '통역', '번역', '통번역' 같은 주제어나 "통역 쪽 페이지" 같은 표현만 있고 브랜드 이름이 없으면 ITC영어로 만든다.
-- 브랜드 이름인지 애매하면 ITC영어로 만들고, 마무리 보고에서 통역스쿨 · 통역대학 브랜드로 바꿀 수 있다고 알려준다.
+- 'ITC 통역스쿨' · 'ITC 통역대학'은 ITC영어 안의 **과정(커리큘럼) 이름**이기도 하다. "ITC 통역스쿨 12단계 커리큘럼", "통역대학 입학 설명회"처럼 이름만 있고 '브랜드'라는 말이 없으면 ITC영어로 만든다.
+- 내용으로 브랜드를 추측하지 않는다. '통역', '번역', '통번역' 같은 주제어만으로 바꾸지 않는다.
+- 이름은 있는데 '브랜드'라는 말이 없어 ITC영어로 만들었다면, 마무리 보고에 "통역스쿨(통역대학) 브랜드로 바꾸려면 '통역스쿨 브랜드로'라고 요청해 주세요" 한 줄을 붙인다.
 - 한 화면에는 한 브랜드만 쓴다. 통역 브랜드 페이지에 ITC영어 로고 · 블루 · 그린을, ITC영어 페이지에 통역 브랜드 로고 · 틸 · 버건디를 넣지 않는다. (로고는 브랜드 패밀리 소개 섹션만 예외 — `DESIGN-ITC.md` 로고 규칙 참고)
 
 ### 3. 운영 주체 확인 (푸터 사업자 정보)
@@ -120,18 +126,21 @@ git clone --depth 1 --branch vX.Y.Z https://github.com/itcenglish-org/itc-design
 
 ### 4. 구현
 
-- **사용자 프로젝트에 넣을 때**: `css/` 3개 파일과 필요한 로고 PNG를 프로젝트의 정적 파일 폴더(예: `public/itc/`)에 복사해 불러온다. 색 · 여백 · 라운드는 hex나 px를 직접 쓰지 않고 `--itc-*` 변수와 컴포넌트 클래스로 쓴다. Tailwind 등 다른 스타일 체계가 있으면 그 설정에 `var(--itc-*)`를 연결한다.
+- **사용자 프로젝트에 넣을 때**: `css/`의 4개 파일(`itc-fonts` → `itc-tokens` → `itc-base` → `itc-components` 순서)과 필요한 로고 PNG · 아이콘 SVG를 프로젝트의 정적 파일 폴더(예: `public/itc/`)에 복사해 불러온다. 색 · 여백 · 라운드는 hex나 px를 직접 쓰지 않고 `--itc-*` 변수와 컴포넌트 클래스로 쓴다. Tailwind 등 다른 스타일 체계가 있으면 그 설정에 `var(--itc-*)`를 연결한다.
 - **단일 HTML 시안 · 프로토타입**: 복사 대신 아래 주소를 바로 써도 된다. (항상 `main` 최신본이므로 버전 고정 요청이면 1번의 태그 주소 파일을 쓴다)
-  - 합본 CSS: `https://itcenglish-org.github.io/itc-design-guide/css/itc.css`
+  - 합본 CSS(글꼴 포함): `https://itcenglish-org.github.io/itc-design-guide/css/itc.css`
   - 로고: `https://itcenglish-org.github.io/itc-design-guide/assets/logos/<파일명>.png`
-- 폰트는 Pretendard를 불러온다: `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css`
-- 로고는 `assets/logos/`의 PNG만 쓴다. 밝은 배경은 기본, 브랜드 컬러 · 어두운 배경은 `_white` 버전, 파비콘 · 아바타는 `itc-english_symbol.png`. 로고를 새로 그리거나 색을 바꾸지 않는다.
+  - 아이콘: `https://itcenglish-org.github.io/itc-design-guide/assets/icons/<이름>.svg`
+- 글꼴은 **KoPub 돋움**(본문 500, 제목 · 버튼 700)이다. `itc.css` 또는 `css/itc-fonts.css`를 불러오면 함께 들어온다. Pretendard 등 다른 글꼴을 따로 불러오지 않는다.
+- 포스터 · 배너 · SNS 이미지의 큰 제목만 **Gmarket Sans**(`.t-poster-*`, `--itc-font-display`)를 쓴다. 일반 웹페이지 · 앱 화면 · 본문에는 쓰지 않는다.
+- 아이콘은 `assets/icons/`의 ITC 아이콘을 먼저 쓴다. SVG 코드를 인라인으로 넣고 `class="i"`를 붙이면 크기 24px, 색은 글자색(`color`)을 따른다. 세트에 없는 모양만 Lucide에서 2px 선으로 고른다. 이모지를 아이콘 대신 쓰지 않는다.
+- 로고는 `assets/logos/`의 PNG만 쓴다. 밝은 배경은 기본, 브랜드 컬러 · 어두운 배경은 `_white` 버전. 파비콘 · 앱 아이콘 · SNS 프로필 · AI 아바타 · 좁은 헤더처럼 심볼만 쓰는 자리는 `itc-english_symbol.png`(파란 배경 · 사진 위에서는 흰 원 위에). 로고를 새로 그리거나 색을 바꾸지 않고, 심볼 옆에 글자를 붙여 새 로고를 만들지 않는다.
 
 ### 5. 마무리 점검
 
 - `DESIGN-ITC.md`의 Do's and Don'ts를 하나씩 확인한다.
-- 오렌지 · 스카이 블루 배경 위에는 흰 글자를 쓰지 않는다. (대비 규칙)
-- 결과물이 어떻게 보여야 하는지는 미리보기 사이트(토큰 · 컴포넌트 · 샘플 랜딩)와 비교한다: https://itcenglish-org.github.io/itc-design-guide/
+- 글자색 대비 규칙: **파란 배경 위 글자는 흰색이 기본**이다. 명도 대비 계산에서 검정이 조금 높게 나와도 파란 면에 검정 글자를 쓰지 않는다. 스카이 블루(#00aaff)만 흰 글자를 16px 이상(제목 · 버튼 · 짧은 문구)에 쓰고, 작은 글자 · 긴 본문이 필요하면 배경을 브랜드 블루(#0182ea)로 바꾼다. 오렌지 · 노랑 배경 위에는 진한 글자를 쓴다. (`DESIGN-ITC.md` '파란 배경 위 글자')
+- 결과물이 어떻게 보여야 하는지는 미리보기 사이트(토큰 · 로고 · 아이콘 · 컴포넌트 · 샘플 랜딩 · 커리큘럼 맵)와 비교한다: https://itcenglish-org.github.io/itc-design-guide/
 - 사용자에게 적용한 브랜드, 운영 주체(본사 / 지점), 가이드 버전(`main` 또는 태그)을 알려주고, 빈칸으로 둔 사업자 정보가 있으면 함께 알려준다.
 
 ## 다른 사용 방법

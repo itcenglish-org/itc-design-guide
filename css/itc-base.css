@@ -1,12 +1,14 @@
 /*!
  * ITC Design Guide — Base
- * 본문 기본값, 아이콘, 타이포그래피 유틸리티(.t-*). Pretendard는 HTML <link>로 불러온다.
+ * 본문 기본값, 아이콘, 타이포그래피 유틸리티(.t-*). 글꼴은 itc-fonts.css(KoPub 돋움 · Gmarket Sans)로 불러온다.
+ * KoPub 돋움은 300 · 500 · 700 세 굵기만 있다. 본문 500, 제목 · 버튼 · 강조 700.
  * Source of truth: DESIGN-ITC.md · https://github.com/itcenglish-org/itc-design-guide
  */
 
 *, *::before, *::after { box-sizing: border-box; }
 body {
   font-family: var(--itc-font);
+  font-weight: 500;
   color: var(--itc-ink);
   background: var(--itc-canvas);
   font-size: 16px;
@@ -17,16 +19,20 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img { display:block; max-width:100%; }
+
+/* 아이콘: ITC 아이콘(assets/icons, 면 채움)과 보조 라인 아이콘 모두 svg.i 하나로 크기 · 색을 맞춘다 */
 svg.i {
   width:24px;
   height:24px;
   fill:none;
   stroke:currentColor;
-  stroke-width:1.75;
+  stroke-width:2;
   stroke-linecap:round;
   stroke-linejoin:round;
   flex:none;
 }
+/* ITC 아이콘은 면으로 그린 모양이라 선을 긋지 않는다 (인라인으로 넣어도 굵어지지 않게) */
+svg.i [fill]:not([fill="none"]) { stroke:none; }
 .tnum { font-variant-numeric:tabular-nums; }
 .t-display-1 {
   font-size:56px;
@@ -60,29 +66,55 @@ svg.i {
 }
 .t-title {
   font-size:20px;
-  font-weight:600;
+  font-weight:700;
   line-height:1.45;
   letter-spacing:-.2px;
 }
 .t-body-lg {
   font-size:18px;
+  font-weight:500;
   line-height:1.65;
   letter-spacing:-.18px;
 }
 .t-body-md {
   font-size:16px;
+  font-weight:500;
   line-height:1.65;
   letter-spacing:-.16px;
 }
 .t-body-sm {
   font-size:14px;
+  font-weight:500;
   line-height:1.6;
   letter-spacing:-.14px;
 }
-.t-caption { font-size:13px; line-height:1.5; }
+.t-caption { font-size:13px; font-weight:500; line-height:1.5; }
 .t-eyebrow {
   font-size:13px;
   font-weight:700;
   line-height:1.4;
   letter-spacing:.2px;
+}
+
+/* 포스터 · 배너 · SNS 이미지의 제목 전용 (Gmarket Sans) — 본문 · 버튼 · 표에는 쓰지 않는다 */
+.t-poster-1 {
+  font-family:var(--itc-font-display);
+  font-size:72px;
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:-1.8px;
+}
+.t-poster-2 {
+  font-family:var(--itc-font-display);
+  font-size:48px;
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:-1px;
+}
+.t-poster-label {
+  font-family:var(--itc-font-display);
+  font-size:22px;
+  font-weight:500;
+  line-height:1.3;
+  letter-spacing:-.2px;
 }

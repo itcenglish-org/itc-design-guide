@@ -1,7 +1,7 @@
 ---
 version: 1.1.0
 name: ITC Design Guide
-description: ITC 브랜드 패밀리(ITC영어 · ITC통역스쿨 · ITC통역대학)의 웹 디자인 시스템. 흰 캔버스 위에 Pretendard 타이포와 ITC영어 심볼의 3색(스카이 블루 · 그린 · 오렌지)을 쓰는 밝고 친근한 학습 브랜드. 통역 브랜드는 같은 골격에 각자의 프라이머리(틸 / 버건디)만 바꿔 끼우는 테마로 운영한다. 대표 캐릭터 덕구(학생) · ITC 선생님은 ITC영어 · ITC통역스쿨에서 쓰며, 디자인 전에 사용 여부를 사용자에게 묻고 넣는다(본문 `Characters`).
+description: ITC 브랜드 패밀리(ITC영어 · ITC통역스쿨 · ITC통역대학)의 웹 디자인 시스템. 흰 캔버스 위에 KoPub 돋움 타이포와 ITC영어 심볼의 3색(스카이 블루 · 그린 · 오렌지)을 쓰는 밝고 친근한 학습 브랜드. 포스터 · 배너 제목에만 Gmarket Sans를 쓴다. 기본은 항상 ITC영어이고, 통역 브랜드 테마(틸 / 버건디)는 요청에 '통역스쿨 브랜드' · '통역대학 브랜드'라는 말이 있을 때만 쓴다. 아이콘은 `assets/icons/`의 ITC 아이콘 39종을 쓴다. 대표 캐릭터 덕구(학생) · ITC 선생님은 ITC영어 · ITC통역스쿨에서 쓰며, 디자인 전에 사용 여부를 사용자에게 묻고 넣는다(본문 `Characters`).
 
 # ─── 로고 파일 (이 md와 함께 assets/ 폴더를 항상 첨부) ───
 logos:
@@ -9,7 +9,7 @@ logos:
   itc-english-slogan: "assets/logos/itc-english_logo_slogan.png"           # 슬로건 '입이 기억하는' 포함
   itc-english-vertical: "assets/logos/itc-english_logo_vertical.png"       # 세로형 (정사각 영역, 스플래시)
   itc-english-white: "assets/logos/itc-english_logo_white.png"             # 컬러 심볼 + 흰 워드마크 (블루/어두운 배경)
-  itc-english-symbol: "assets/logos/itc-english_symbol.png"                # 심볼 단독 (파비콘, 앱 아이콘, 아바타)
+  itc-english-symbol: "assets/logos/itc-english_symbol.png"                # 심볼 단독 (파비콘, 앱 아이콘, 프로필 · 아바타, 좁은 공간) — 본문 `심볼 단독 사용`
   itc-interpretation-school: "assets/logos/itc-interpretation-school_logo.png"
   itc-interpretation-school-white: "assets/logos/itc-interpretation-school_logo_white.png"
   itc-interpretation-college: "assets/logos/itc-interpretation-college_logo.png"
@@ -32,6 +32,12 @@ characters:
   style: flat-2d                      # 2D 플랫만 사용. 원본 시트의 3D 응용동작 이미지는 쓰지 않는다
   pair-ratio: 0.42                    # 함께 쓸 때 덕구 키 = ITC 선생님 키 × 0.4~0.45
   themes: [itc-english, itc-interpretation-school]   # 통역대학 테마에는 쓰지 않는다
+
+# ─── 아이콘 (Figma 'Icon_component' 기준 39종, 24px 그리드, 색은 currentColor) — 용도는 본문 `Iconography` 참고 ───
+icons:
+  path: "assets/icons/{name}.svg"     # 예: assets/icons/microphone.svg
+  size: 24px                          # 기본 24px, 작은 UI 20px, 카드 · 강조 32~48px
+  names: [arrow-down, arrow-left, arrow-next, arrow-prev, arrow-review, arrow-right, arrow-up, bold, book, check, close, copy, headphone, link, lock-filled, mark-check, mark-check-outline, mark-close, mark-plus, mark-question, menu, microphone, pause, pencil, play, print, qr-code, question, report, retry, search, send, sound-line, soundwave, stop, strikethrough, upload, warning-outline, write]
 
 # ─── 사업자 표기 (푸터) — 사이트를 운영하는 주체에 따라 다르다. 본문 `footer` 규칙 참고 ───
 business:
@@ -84,6 +90,24 @@ colors:
   interp-secondary-light: "#ffcb00"
   interp-secondary-dark: "#ea6d3d"
   on-interp-secondary: "#000000"
+  # 커리큘럼 단계색 — 레벨 그래프 · 단계 구분 전용 (막대 / 글자 · 라벨 / 배경). 본문 `Curriculum Colors`
+  stage-beginner: "#ffaa00"            # Beginner · 1~3단계 (심볼 오렌지)
+  stage-beginner-ink: "#b35c00"
+  stage-beginner-tint: "#fff6e5"
+  stage-pre: "#63bd46"                 # Pre-Intermediate · 4~6단계 (심볼 그린)
+  stage-pre-ink: "#2f7d1f"
+  stage-pre-tint: "#eef8ea"
+  stage-inter: "#00aaff"               # Intermediate · 7~9단계 (심볼 스카이)
+  stage-inter-ink: "#0077d9"
+  stage-inter-tint: "#e6f6ff"
+  stage-advanced: "#007799"            # Advanced · 10~12단계 (딥 틸)
+  stage-advanced-ink: "#007799"
+  stage-advanced-tint: "#e5f4f7"
+  # 과정(프로그램) 구분색 — ITC영어 페이지 안의 커리큘럼 맵 · 과정 비교 전용
+  program-junior: "#ffc000"            # ITC 주니어 (위 글자는 ink)
+  program-speaking: "#00aaff"          # ITC 통역스쿨 12단계 스피킹 과정
+  program-biz: "#0873ff"               # 비즈 잉글리시
+  program-college: "#893e4b"           # ITC 통역대학 과정
 
 # ─── 브랜드 테마: 아래 토큰만 바꿔 끼우면 컴포넌트가 그대로 재사용된다 ───
 themes:
@@ -116,85 +140,104 @@ themes:
     cta-shape: "{rounded.md}"
 
 typography:
+  # 기본 서체 KoPub 돋움 — Light 300 · Medium 500 · Bold 700 세 굵기만 있다
   display-1:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 56px
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: -1.4px
   display-2:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 48px
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: -1.2px
   heading-1:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 40px
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: -0.8px
   heading-2:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 32px
     fontWeight: 700
     lineHeight: 1.35
     letterSpacing: -0.64px
   heading-3:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 24px
     fontWeight: 700
     lineHeight: 1.4
     letterSpacing: -0.36px
   title:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 20px
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.45
     letterSpacing: -0.2px
   body-lg:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 18px
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.65
     letterSpacing: -0.18px
   body-md:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 16px
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.65
     letterSpacing: -0.16px
   body-sm:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 14px
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.6
     letterSpacing: -0.14px
   button:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 16px
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.4
     letterSpacing: -0.16px
   button-sm:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 14px
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.4
     letterSpacing: -0.14px
   caption:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 13px
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.5
     letterSpacing: 0
   eyebrow:
-    fontFamily: Pretendard
+    fontFamily: KoPub Dotum
     fontSize: 13px
     fontWeight: 700
     lineHeight: 1.4
     letterSpacing: 0.2px
-
+  # 포스터 · 배너 · SNS 이미지의 제목 전용 Gmarket Sans — 본문 `Display Font` 규칙 참고
+  poster-1:
+    fontFamily: Gmarket Sans
+    fontSize: 72px
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: -1.8px
+  poster-2:
+    fontFamily: Gmarket Sans
+    fontSize: 48px
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: -1px
+  poster-label:
+    fontFamily: Gmarket Sans
+    fontSize: 22px
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: -0.2px
 rounded:
   xs: 4px
   sm: 6px
@@ -368,6 +411,35 @@ components:
     textColor: "{colors.ink-muted}"
     typography: "{typography.caption}"
     padding: "{spacing.xxxl} {spacing.lg}"
+  # ─── 커리큘럼 맵 (CSS .cm-*, 색은 data-stage / data-program) ───
+  curriculum-program-card:
+    backgroundColor: "{colors.program-speaking}"   # 과정별 program-* 색
+    textColor: "#ffffff"                           # 주니어(노랑)만 {colors.ink}
+    typography: "{typography.heading-3}"
+    rounded: "{rounded.xl}"
+    padding: "{spacing.xl}"
+  curriculum-tab:
+    activeBorder: "2px solid 과정색"
+    activeLabelBackground: "과정색"
+    typography: "{typography.button}"
+    rounded: "{rounded.xl} {rounded.xl} 0 0"
+  curriculum-level-graph:
+    barColor: "단계색 stage-*"
+    labelBackground: "단계색 stage-*-ink"
+    labelText: "#ffffff"
+    barRounded: "{rounded.lg} {rounded.lg} 0 0"
+    stageTitle: "{typography.title} + stage-*-ink"
+  curriculum-stage-head:
+    backgroundColor: "단계색 stage-*-tint"
+    textColor: "단계색 stage-*-ink"
+    typography: "{typography.heading-2}"
+    rounded: "{rounded.xl}"
+  curriculum-step-card:
+    backgroundColor: "{colors.surface}"
+    borderColor: "{colors.hairline}"
+    numberBadge: "단계색 stage-*-ink 원 + 흰 숫자"
+    rounded: "{rounded.xl}"
+    padding: "{spacing.lg}"
 
   # ─── Examples (illustrative) — 학습 플랫폼 맥락으로 재해석한 10개 표준 화면 ───
   ex-pricing-tier:
@@ -443,7 +515,7 @@ components:
 
 ## Overview
 
-ITC는 '지적 사고와 소통'을 모토로 하는 영어회화 교육 브랜드다. 웹 화면은 **밝은 교실** 같은 인상을 목표로 한다 — 깨끗한 흰 캔버스, 읽기 편한 Pretendard 본문, 그리고 ITC영어 심볼에서 가져온 세 가지 색(스카이 블루 `{colors.brand-sky}`, 그린 `{colors.brand-green}`, 오렌지 `{colors.brand-orange}`)이 화면에 생기를 더한다.
+ITC는 '지적 사고와 소통'을 모토로 하는 영어회화 교육 브랜드다. 웹 화면은 **밝은 교실** 같은 인상을 목표로 한다 — 깨끗한 흰 캔버스, 읽기 편한 KoPub 돋움 본문, 그리고 ITC영어 심볼에서 가져온 세 가지 색(스카이 블루 `{colors.brand-sky}`, 그린 `{colors.brand-green}`, 오렌지 `{colors.brand-orange}`)이 화면에 생기를 더한다.
 
 ITC영어 심볼은 **웃는 말풍선**이다. 둥근 원 안에 흰 말풍선이 있고, 그 안의 미소 곡선이 '말하기'와 '즐거움'을 동시에 보여준다. 이 형태가 디자인 언어 전체의 기준이 된다: 모서리는 둥글고(카드 `{rounded.xl}`, CTA `{rounded.full}`), 말풍선 모티프는 AI 프리토킹 같은 대화형 UI에서 `chat-bubble` 컴포넌트로 그대로 이어진다. 슬로건 **'입이 기억하는'**은 직접 말하며 익히는 학습 방식을 뜻하므로, 카피와 UI 모두 "직접 해보기"(레벨테스트, 무료 체험, 바로 말해보기)를 전면에 둔다.
 
@@ -455,11 +527,19 @@ ITC는 **3개 브랜드 패밀리**로 운영된다:
 | **ITC통역스쿨** | 전문 · 신뢰 | 틸 `{colors.school-primary}` | 방패형 엠블럼(지구 + 월계수) + 워드마크 |
 | **ITC통역대학** | 권위 · 아카데믹 | 버건디 `{colors.college-primary}` | 방패형 엠블럼(지구 + 월계수) + 워드마크 |
 
-세 브랜드는 **같은 레이아웃 · 타이포 · 간격 · 컴포넌트**를 공유하고, 프론트매터의 `themes:`에 정의된 토큰(primary, primary-active, brand-band, accent, logo, cta-shape)만 교체한다. 기본은 항상 ITC영어 테마이고, 통역스쿨 · 통역대학 테마는 요청에 그 브랜드 이름이 명시된 경우에만 쓴다. 내용이 통역 · 번역 관련이어도 브랜드 이름이 없으면 ITC영어로 만든다.
+세 브랜드는 **같은 레이아웃 · 타이포 · 간격 · 컴포넌트**를 공유하고, 프론트매터의 `themes:`에 정의된 토큰(primary, primary-active, brand-band, accent, logo, cta-shape)만 교체한다.
+
+**브랜드 테마 선택 규칙 — 기본은 항상 ITC영어**
+- 통역스쿨 · 통역대학 테마는 사용자가 요청에 **'통역스쿨 브랜드' · '통역대학 브랜드'**(또는 'ITC통역스쿨 브랜드로', '통역대학 브랜드 테마로'처럼 '브랜드'를 붙인 말)를 **직접 쓴 경우에만** 쓴다.
+- 'ITC 통역스쿨' · 'ITC 통역대학'은 ITC영어 안의 **과정(커리큘럼) 이름**으로도 쓰인다. "ITC 통역스쿨 12단계 커리큘럼 안내", "통역대학 입학 설명회 포스터"처럼 '브랜드'라는 말 없이 이름만 있으면 **ITC영어 테마**로 만든다. 통역 · 번역 같은 주제어도 마찬가지다.
+- 이름만 있고 '브랜드'가 없어 ITC영어로 만들었다면, 결과를 전달할 때 한 줄로 알린다 — "ITC영어 디자인으로 만들었어요. 통역스쿨 브랜드 테마가 필요하면 '통역스쿨 브랜드로'라고 말씀해 주세요."
+- 미리보기 사이트는 ITC영어만 보여 준다. 통역 테마 토큰 · 로고는 이 문서와 CSS에 그대로 있다.
 
 **Key Characteristics:**
 - 흰 `{colors.canvas}` 기반, 섹션 구분은 연한 `{colors.canvas-soft}` 밴드와 넉넉한 여백으로
-- 전 영역 **Pretendard** 단일 서체, 한글 가독성을 위한 약한 음수 자간과 `word-break: keep-all`
+- 본문 · UI는 **KoPub 돋움**, 포스터 · 배너 · SNS 이미지의 큰 제목만 **Gmarket Sans**. 한글 가독성을 위한 약한 음수 자간과 `word-break: keep-all`
+- 파란 배경 위 글자는 **흰색이 기본** — 대비 계산에서 검정이 조금 더 높게 나와도 흰 글자를 쓴다 (`Colors`의 '파란 배경 위 글자')
+- 아이콘은 Figma 원본을 옮긴 **ITC 아이콘 39종**(`assets/icons/`)을 먼저 쓴다
 - 구조적 액션 컬러는 하나 — `{colors.primary}` (브랜드 블루를 접근성 기준에 맞춘 톤)
 - 전환용 강조 CTA는 오렌지 `{colors.accent}` + 진한 글자 `{colors.on-accent}` (레벨테스트 · 상담 신청)
 - 심볼 3색은 아이콘, 일러스트, 태그, 틴트 배경에서 브랜드 개성을 담당
@@ -472,10 +552,10 @@ ITC는 **3개 브랜드 패밀리**로 운영된다:
 > 출처: 공식 `컬러가이드.jpg` (assets/color-guide.jpg) 및 로고 PNG 픽셀 값. 접근성 보정 톤(`primary`, `primary-active`, 시맨틱 컬러)은 이 가이드에서 새로 정의한 값이며 아래에 명시한다.
 
 ### ITC영어 — Brand
-- **Sky Blue** (`{colors.brand-sky}` — #00aaff): 심볼 상단과 워드마크 '영어'의 색. 아이콘, 일러스트, 하이라이트 언더라인, 진행 바, 포커스 링, 틴트 배경의 기준색. **흰 글자를 올리거나 작은 본문 글자색으로 쓰지 않는다** (흰색 대비 2.56:1).
+- **Sky Blue** (`{colors.brand-sky}` — #00aaff): 심볼 상단과 워드마크 '영어'의 색. 아이콘, 일러스트, 하이라이트 언더라인, 진행 바, 포커스 링, 틴트 배경의 기준색. 배경으로 쓰면 16px 이상 흰 글자(제목 · 버튼 · 배지 · 짧은 안내문)를 올린다 (흰색 대비 2.56:1 — 아래 '파란 배경 위 글자'). 흰 배경 위 작은 글자색으로는 쓰지 않는다.
 - **Green** (`{colors.brand-green}` — #63bd46): 심볼 하단. 성장 · 완료 · 레벨 표시 같은 긍정 신호의 장식 컬러. 텍스트 색으로는 `{colors.success}` 사용.
 - **Orange** (`{colors.brand-orange}` — #ffaa00): 심볼 받침. 강조 CTA 배경(`{colors.accent}`), 'NEW/이벤트' 태그, 별점. 위에 올리는 글자는 항상 진한 `{colors.on-accent}` (대비 8.6:1).
-- **Banner Blue** (`{colors.brand-blue}` — #0182ea): 공식 가이드에서 화이트 로고 배경으로 쓰인 블루. 히어로 · 프로모션 밴드 등 큰 면적의 배경. 위에는 24px 이상(또는 18.66px 이상 굵게)의 흰 큰 글자만 올린다 (대비 3.9:1).
+- **Banner Blue** (`{colors.brand-blue}` — #0182ea): 공식 가이드에서 화이트 로고 배경으로 쓰인 블루. 히어로 · 프로모션 밴드 등 큰 면적의 배경. 위 글자는 본문까지 모두 흰색 (대비 3.9:1).
 - **Wordmark Gray** (`{colors.brand-gray}` — #4d4d4d): 워드마크 'ITC'의 색. 보조 본문 텍스트(`{colors.ink-secondary}`)로 재사용.
 
 ### ITC영어 — Action (접근성 보정)
@@ -484,6 +564,20 @@ ITC는 **3개 브랜드 패밀리**로 운영된다:
 - **Primary Tint** (`{colors.primary-tint}` — #e6f6ff): 선택된 행, 배지 배경, CTA 밴드, 정보 박스.
 - **Accent** (`{colors.accent}` — #ffaa00) / **Accent Active** (`{colors.accent-active}` — #f29900) / **Accent Tint** (`{colors.accent-tint}` — #fff6e5).
 - **Green Tint** (`{colors.green-tint}` — #eef8ea): 레벨 배지, 완료 상태 배경.
+
+### 파란 배경 위 글자 — 흰색이 기본
+
+ITC영어의 파란 면(히어로 밴드, 버튼, 배너, 말풍선, 과정 카드) 위 글자는 **흰색**으로 쓴다. 이 블루들은 명도 대비를 계산하면 검정 글자 쪽이 조금 더 높게 나오는 경우가 있지만(예: #0182ea 위 흰색 3.9 / 검정 4.2), **대비 수치가 더 높다는 이유로 검정 · 진회색 글자로 바꾸지 않는다.** 아래 표의 범위 안이면 흰 글자를 쓴다.
+
+| 배경 | 흰 글자 대비 | 흰 글자를 쓰는 범위 |
+|---|---|---|
+| `{colors.primary-active}` #0068c4 · `{colors.primary}` #0077d9 | 4.5 이상 | 모든 글자 |
+| `{colors.brand-blue}` #0182ea · `{colors.program-biz}` #0873ff · #0089ce 등 | 3.0 ~ 4.5 | 모든 글자 (13px 이하 작은 글자는 Bold 700) |
+| `{colors.brand-sky}` #00aaff 등 밝은 스카이 | 2.5 ~ 3.0 | 16px 이상 글자 — 제목, 버튼, 배지, 큰 숫자, 2~3줄 안내문. 13~14px 작은 글자나 긴 본문이 필요하면 배경을 `{colors.brand-blue}`로 바꾼다 |
+| 연한 하늘색 · 틴트(`{colors.primary-tint}` 등) | 2.5 미만 | 진한 글자 `{colors.ink}` 또는 `{colors.primary-active}` |
+
+- 파란 배경 위 보조 문구는 흰색 85~90% 불투명도까지 쓸 수 있다 (`rgba(255,255,255,.9)`).
+- 이 규칙은 **파란 계열 배경에만** 적용한다. 오렌지 · 노랑(`{colors.brand-orange}`, `{colors.accent}`, `{colors.program-junior}`) 위 글자는 지금처럼 진한 `{colors.on-accent}`.
 
 ### ITC통역스쿨 (공식 가이드)
 - **Primary** `{colors.school-primary}` #006581 · **P-Light** `{colors.school-primary-light}` #0584a4 · **P-Dark** `{colors.school-primary-dark}` #004b5e
@@ -517,6 +611,32 @@ ITC는 **3개 브랜드 패밀리**로 운영된다:
 | `{colors.error}` | #c9252d | 오류, 필수 입력 누락 | #fdecec |
 | `{colors.info}` | #0068c4 | 안내, 공지 | `{colors.primary-tint}` |
 
+### Curriculum Colors — 커리큘럼 단계 · 과정 구분색
+
+> 출처: ITC영어 홈페이지 '스피킹 커리큘럼 맵'(itcenglish.com/tschool/02_curriculum_speaking.asp)의 단계 · 과정 색을 이 가이드의 심볼 3색에 맞춰 정리했다. 미리보기의 'Sample · 커리큘럼 맵'에서 실제 모양을 볼 수 있다.
+
+**단계색** — 12단계 레벨을 4단계로 묶어 구분한다. 과정이 달라도 같은 단계는 같은 색을 쓴다 (비즈 잉글리시의 Beginner도 오렌지).
+
+| 단계 | 레벨 | 막대 · 큰 면 | 글자 · 라벨 (흰 배경 위) | 배경 틴트 |
+|---|---|---|---|---|
+| Beginner | 1~3단계 | `{colors.stage-beginner}` #ffaa00 | `{colors.stage-beginner-ink}` #b35c00 | `{colors.stage-beginner-tint}` #fff6e5 |
+| Pre-Intermediate | 4~6단계 | `{colors.stage-pre}` #63bd46 | `{colors.stage-pre-ink}` #2f7d1f | `{colors.stage-pre-tint}` #eef8ea |
+| Intermediate | 7~9단계 | `{colors.stage-inter}` #00aaff | `{colors.stage-inter-ink}` #0077d9 | `{colors.stage-inter-tint}` #e6f6ff |
+| Advanced | 10~12단계 | `{colors.stage-advanced}` #007799 | `{colors.stage-advanced-ink}` #007799 | `{colors.stage-advanced-tint}` #e5f4f7 |
+
+**과정(프로그램) 구분색** — ITC영어 페이지 안에서 여러 과정을 나란히 소개할 때(과정 카드, 과정 탭)만 쓴다.
+
+| 과정 | 색 | 위 글자 |
+|---|---|---|
+| ITC 주니어 (7~8세) | `{colors.program-junior}` #ffc000 | `{colors.ink}` |
+| ITC 통역스쿨 (12단계 스피킹, 대표 과정) | `{colors.program-speaking}` #00aaff | 흰색 16px 이상 |
+| 비즈 잉글리시 | `{colors.program-biz}` #0873ff | 흰색 |
+| ITC 통역대학 (2년 4학기) | `{colors.program-college}` #893e4b | 흰색 |
+
+- 단계색 · 과정색은 **구분 · 장식 전용**이다. 막대 그래프, 단계 라벨, 단계 머리 배경, 과정 카드 · 탭에만 쓰고, 버튼 · 링크는 그대로 `{colors.primary}` / `button-accent`를 쓴다.
+- 단계 라벨 · 번호 원처럼 작은 글자가 들어가는 면은 `-ink` 색 + 흰 글자, 막대 · 카드처럼 큰 면은 기본색을 쓴다.
+- 'ITC 통역스쿨' · 'ITC 통역대학'은 여기서 **과정 이름**이다. 과정 색을 쓰는 화면도 ITC영어 테마(로고 · 버튼 · 내비)로 만든다. 통역 브랜드 테마로 바꾸지 않는다.
+
 ### Brand Theme Swap
 프론트매터 `themes:` 기준. 컴포넌트는 항상 `primary` / `primary-active` / `brand-band` / `accent`라는 역할 이름으로 색을 참조하고, 브랜드별 값은 테마가 공급한다.
 
@@ -533,18 +653,50 @@ ITC는 **3개 브랜드 패밀리**로 운영된다:
 ## Typography
 
 ### Font Family
-전 영역 **Pretendard** 단일 서체. 한글 · 영문 · 숫자의 톤이 균일하고 웨이트가 9단계라 웹 UI 전체를 한 서체로 처리할 수 있다.
+본문 · UI는 **KoPub 돋움**(`KoPub Dotum`) 한 서체로 쓴다. 굵기는 **Light 300 · Medium 500 · Bold 700 세 가지뿐**이므로 다른 숫자(400 · 600 · 800)를 쓰지 않는다.
+
+| 굵기 | 쓰는 곳 |
+|---|---|
+| Bold 700 | 제목(display · heading · title), 버튼, 배지, 강조 숫자, 라벨 |
+| Medium 500 | 본문, 설명, 캡션, 표, 입력 필드 — **기본값** |
+| Light 300 | 24px 이상 큰 글자의 보조 문구에만 (히어로 서브카피 등). 16px 이하 본문에는 쓰지 않는다 |
+
+글꼴은 `css/itc-fonts.css`(합본 `css/itc.css`에 포함)로 불러온다. 화면에 쓰인 글자만 내려받는 다이나믹 서브셋이다. CSS 없이 디자인만 할 때는 아래 두 줄을 직접 넣는다.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/KoPubDotum@295e0fc83931fda749f129b6690c0fa93f798007/subsets/KoPubDotum-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/GmarketSans@6e540c26aa0aef8a3316eff984d614647cd7340f/subsets/GmarketSans-dynamic-subset.css">
+```
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
-
-font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
-  Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR",
-  "Malgun Gothic", sans-serif;
+font-family: "KoPub Dotum", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
+  -apple-system, BlinkMacSystemFont, system-ui, sans-serif;            /* var(--itc-font) */
 ```
 
 - 숫자가 정렬되어야 하는 곳(가격, 시간표, 점수)은 `font-variant-numeric: tabular-nums;`
 - 한글 줄바꿈: 본문 · 제목 모두 `word-break: keep-all; overflow-wrap: break-word;`
+- 라이선스: KoPub 서체는 (사)한국출판인회의가 무료로 배포한다. 글꼴 파일을 **수정 · 변형하거나 판매하지 않는다.**
+
+### Display Font — Gmarket Sans (포스터 · 배너 전용)
+**Gmarket Sans**(`var(--itc-font-display)`)는 특별한 디자인의 **큰 제목에만** 쓰는 보조 서체다.
+
+| 쓰는 디자인 | 쓰는 자리 |
+|---|---|
+| 포스터 · 교실 게시물, 현수막, 전단 | 메인 제목, 큰 숫자(날짜 · 할인율), 짧은 슬로건 |
+| 홈페이지 메인 배너 · 이벤트 키비주얼 | 배너 안의 큰 제목 한두 줄 |
+| SNS 카드뉴스 · 피드 이미지 · 썸네일 | 표지 제목 |
+
+- 그 외 글자(본문, 안내문, 일정 · 장소, 버튼, 표, 푸터)는 같은 디자인 안에서도 **KoPub 돋움**으로 쓴다.
+- 일반 웹페이지(랜딩 · 공지 · 커리큘럼 · 신청 페이지), 앱 화면, 문서에는 쓰지 않는다.
+- 한 디자인에서 Gmarket Sans는 한 덩어리(제목 + 부제 정도)만. 두 서체 외 다른 서체를 섞지 않는다.
+
+| Token | Font | Size | Weight | Line Height | Letter Spacing | Use |
+|---|---|---|---|---|---|---|
+| `{typography.poster-1}` | Gmarket Sans | 72px | 700 | 1.15 | −1.8px | 포스터 · 배너 메인 제목 |
+| `{typography.poster-2}` | Gmarket Sans | 48px | 700 | 1.2 | −1px | 카드뉴스 표지, 작은 배너 제목 |
+| `{typography.poster-label}` | Gmarket Sans | 22px | 500 | 1.3 | −0.2px | 제목 위아래 짧은 라벨 (예: '3월 신규반 모집') |
+
+> 포스터 크기(A4, 1080×1350 등)에 맞춰 키울 때는 비율을 유지한다 — 제목 : 본문 = 4~5 : 1.
 
 ### Hierarchy (Desktop)
 
@@ -555,13 +707,13 @@ font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFon
 | `{typography.heading-1}` | 40px | 700 | 1.3 | −0.8px | 페이지 타이틀, 섹션 헤드라인 |
 | `{typography.heading-2}` | 32px | 700 | 1.35 | −0.64px | 하위 섹션 제목, CTA 밴드 |
 | `{typography.heading-3}` | 24px | 700 | 1.4 | −0.36px | 카드 타이틀, 모달 제목 |
-| `{typography.title}` | 20px | 600 | 1.45 | −0.2px | 기능 타이틀, 강조 문장 |
-| `{typography.body-lg}` | 18px | 400 | 1.65 | −0.18px | 히어로 서브카피, 리드 문단 |
-| `{typography.body-md}` | 16px | 400 | 1.65 | −0.16px | 기본 본문 |
-| `{typography.body-sm}` | 14px | 400 | 1.6 | −0.14px | 카드 설명, 테이블, 보조 정보 |
-| `{typography.button}` | 16px | 600 | 1.4 | −0.16px | 기본 버튼 라벨 |
-| `{typography.button-sm}` | 14px | 600 | 1.4 | −0.14px | 작은 버튼, 유틸리티 |
-| `{typography.caption}` | 13px | 400 | 1.5 | 0 | 캡션, 각주, 푸터 |
+| `{typography.title}` | 20px | 700 | 1.45 | −0.2px | 기능 타이틀, 강조 문장 |
+| `{typography.body-lg}` | 18px | 500 | 1.65 | −0.18px | 히어로 서브카피, 리드 문단 |
+| `{typography.body-md}` | 16px | 500 | 1.65 | −0.16px | 기본 본문 |
+| `{typography.body-sm}` | 14px | 500 | 1.6 | −0.14px | 카드 설명, 테이블, 보조 정보 |
+| `{typography.button}` | 16px | 700 | 1.4 | −0.16px | 기본 버튼 라벨 |
+| `{typography.button-sm}` | 14px | 700 | 1.4 | −0.14px | 작은 버튼, 유틸리티 |
+| `{typography.caption}` | 13px | 500 | 1.5 | 0 | 캡션, 각주, 푸터 |
 | `{typography.eyebrow}` | 13px | 700 | 1.4 | +0.2px | 배지, 섹션 상단 라벨 (영문이면 대문자) |
 
 ### Mobile Scale (≤767px)
@@ -575,15 +727,15 @@ font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFon
 | heading-3 | 24px | 20px |
 | title | 20px | 18px |
 | body-lg | 18px | 17px |
+| poster-1 / poster-2 | 72 / 48px | 44 / 32px |
 | 나머지 | — | 동일 (본문 16px 아래로 줄이지 않는다) |
 
 ### Principles
-- **굵기 대비로 위계를 만든다.** 제목은 700, 본문은 400. 중간 강조는 600. 800 이상은 숫자 하이라이트(가격, 통계) 외에는 쓰지 않는다.
+- **굵기 대비로 위계를 만든다.** 제목 · 버튼 · 강조는 Bold 700, 본문은 Medium 500. Light 300은 큰 글자의 보조 문구에만.
 - **자간은 크기에 비례해 좁힌다.** 한글은 기본 자간이 넓게 보이므로 본문은 −1%, 제목은 −1.5~−2.5%를 적용한다.
 - **본문 행간은 넉넉하게(1.6~1.65).** 한글은 받침 때문에 영문보다 더 많은 행간이 필요하다.
 - **한 줄 길이**는 본문 기준 최대 약 40~45자(한글) / 680px 내외. 긴 글은 `{layout.container-narrow}` 사용.
 - 강조색 텍스트는 제목 일부(핵심 키워드)에만 `{colors.primary}`로 쓰고, 문단 전체를 색으로 칠하지 않는다.
-
 ## Layout
 
 ### Spacing System
@@ -673,17 +825,36 @@ font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFon
 |---|---|---|---|
 | 흰 · 밝은 배경 (내비, 푸터, 문서) | `itc-english_logo_horizontal.png` | `itc-interpretation-school_logo.png` | `itc-interpretation-college_logo.png` |
 | 브랜드 컬러 · 어두운 배경 · 사진 위 | `itc-english_logo_white.png` | `itc-interpretation-school_logo_white.png` | `itc-interpretation-college_logo_white.png` |
-| 슬로건 노출 (랜딩 히어로, 광고) | `itc-english_logo_slogan.png` | — | — |
-| 정사각 영역 (스플래시, SNS 프로필 카드) | `itc-english_logo_vertical.png` | — | — |
-| 아주 작은 영역 (파비콘, 앱 아이콘, 채팅 아바타) | `itc-english_symbol.png` | — | — |
+| 슬로건 노출 (랜딩 히어로, 광고, 포스터) | `itc-english_logo_slogan.png` | — | — |
+| 정사각 · 세로 영역 (스플래시, 포스터 하단, SNS 카드 마무리) | `itc-english_logo_vertical.png` | — | — |
+| 심볼만 (아래 '심볼 단독 사용') | `itc-english_symbol.png` | — | — |
 
 > 화이트 버전은 **워드마크만 흰색**이고 심볼/엠블럼은 컬러를 유지한다. 반드시 공식 배경색(브랜드 밴드 컬러) 또는 충분히 어두운 배경 위에서 쓴다.
 
+### 심볼 단독 사용
+
+웃는 말풍선 심볼(`itc-english_symbol.png`)만 쓰는 경우다. 이미 'ITC영어'임을 알 수 있는 자리나 워드마크가 들어가기에 좁은 자리에서 쓴다.
+
+| 쓰는 곳 | 크기 | 배경 · 모양 |
+|---|---|---|
+| 파비콘 (브라우저 탭) | 16 · 32px | 그대로 (투명 배경) |
+| 앱 아이콘 · 홈 화면 바로가기 | 아이콘 크기의 60~70% | 흰 라운드 사각 위 가운데 |
+| SNS 프로필 사진 (카카오톡 채널 · 인스타그램 등) | 원 지름의 70~75% | 흰 원 위 가운데. 원형으로 잘려도 심볼이 잘리지 않게 여백을 둔다 |
+| AI · 챗봇 · 상담 아바타 | 32~40px | 원형 아바타. 대화 UI의 AI 쪽에만 |
+| 모바일 헤더 등 좁은 공간 (가로형 로고 높이 28px 미만) | 24~32px | 그대로 |
+| 로딩 · 빈 상태 · 완료 화면의 브랜드 표시 | 48~96px | 흰 · 연한 배경 위 |
+| 포스터 · 배너 · 카드뉴스 귀퉁이 서명 | 40~64px | 이미 가로형 로고가 있으면 생략 |
+
+- 심볼은 컬러 원형이다. **흰 · 밝은 배경**에서는 그대로 쓰고, 파란 밴드 · 사진 · 어두운 배경에서는 **흰 원(또는 흰 라운드 사각) 위에** 올려 심볼 테두리가 배경에 묻히지 않게 한다.
+- 최소 크기 16px(파비콘), 그 외 화면 요소는 24px 이상.
+- 심볼 옆에 글자를 붙여 새 로고처럼 만들지 않는다. 이름이 필요하면 가로형 · 세로형 로고 파일을 쓴다.
+- 심볼을 아이콘 세트 대신 쓰거나, 패턴처럼 반복하거나, 일부만 잘라 쓰지 않는다.
+- 통역스쿨 · 통역대학에는 심볼 단독 파일이 없다. 두 브랜드는 항상 엠블럼 + 워드마크 로고 전체를 쓴다.
+
 ### 크기와 여백
-- **최소 크기**: 가로형 로고 높이 28px(웹) / 심볼 단독 24px. 그보다 작으면 심볼만 사용.
+- **최소 크기**: 가로형 로고 높이 28px(웹) / 심볼 단독 24px(파비콘 16px). 가로형이 28px보다 작아져야 하면 심볼만 사용.
 - **권장 크기**: 데스크톱 내비 로고 높이 32~36px, 모바일 28px, 푸터 28px.
 - **보호 여백**: 로고 사방에 심볼(엠블럼) 높이의 1/4 이상 비워 둔다. 다른 텍스트 · 버튼과 붙이지 않는다.
-
 ### 로고 Don'ts
 - 색 변경, 그라디언트, 외곽선, 그림자 추가 금지
 - 비율 변경(늘이기/찌그러뜨리기), 회전, 일부 크롭 금지
@@ -786,6 +957,21 @@ font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFon
 - 사업자 정보를 지어내지 않는다. 사용자가 주지 않은 값은 `[대표자명]` · `[사업자등록번호]` · `[주소]` · `[고객센터 번호]` 같은 빈칸으로 두고, 채워야 할 항목을 사용자에게 알려준다.
 - `(주)ITC`처럼 실제 상호가 아닌 이름을 쓰지 않는다.
 
+### Curriculum Map (커리큘럼 맵)
+
+과정 · 레벨을 소개하는 페이지(스피킹 커리큘럼 맵, 과정 안내, 레벨 안내)의 표준 구성이다. CSS는 `.cm-*` 클래스, 색은 `data-stage="beginner|pre|inter|advanced"` / `data-program="junior|speaking|biz|college"`로 지정한다. 미리보기 'Sample · 커리큘럼 맵' 참고.
+
+1. **페이지 머리** — `{typography.heading-1}` 제목('스피킹 커리큘럼 맵') + `{typography.body-lg}` `{colors.ink-secondary}` 설명.
+2. **`curriculum-program-card`** — 과정 카드. 대표 과정(12단계) 1장을 한 줄 전체로 크게, 나머지 과정은 아래에 작게 나란히. 배경은 과정색, 위에 짧은 대상 설명 · 과정명(heading-3, 대표는 heading-2) · '커리큘럼' 알약(반투명 검정 18%). 오른쪽에 ITC 아이콘을 크게(88~128px) 28% 불투명도로 장식.
+3. **`curriculum-tab`** — 과정 탭. 위에 작은 설명('12단계 커리큘럼'), 아래 과정명. 선택된 탭은 과정색 2px 테두리 + 과정명 알약(과정색 배경). 탭 아래 2px 과정색 줄.
+4. **`curriculum-level-graph`** — 레벨 막대 그래프. 단계(Beginner …)마다 레벨 막대를 묶고, 막대 위에 레벨 이름 라벨(`-ink` 색 + 흰 글자, 아래 꼬리), 막대 아래 기준선과 'Lv.N', 그 아래 단계 이름(title, `-ink`) + 기간('10개월 과정'). 막대 높이는 레벨이 오를수록 일정하게 높아진다. 좁은 화면에서는 그래프 영역만 가로 스크롤.
+5. **`curriculum-stage-head`** — 선택한 단계의 머리. 단계 틴트 배경 + 단계 이름(heading-2, `-ink`) + 레벨 선택 알약('1단계 · 기본대화').
+6. **성취 목표** — `.cm-eyebrow`('이만큼 성장해요!', 단계색 2px 테두리) → 제목 → 설명 → 2×2 숫자 목록(`.cm-stats`: 틴트 원 안 ITC 아이콘 + 항목 + 큰 숫자 '+540개'). 오른쪽에는 수업 영상 썸네일(16:9, `{rounded.lg}`, 재생 아이콘)과 `button-primary`('프로그램 체험') · `button-secondary`('교재 보기').
+7. **`curriculum-step-card`** — '수업 흐름 한눈에 보기'. 해시 태그 알약('# 총 30개 유닛', 단계 틴트) → 단계 순서 카드(번호 원 + 제목 + 점 목록 + 오른쪽 아래 틴트 박스 속 ITC 아이콘), 2~4열.
+
+- 버튼은 단계색으로 칠하지 않는다 — 기존 `button-primary` · `button-secondary` · `button-accent`를 쓴다.
+- 한 화면에 단계색 4가지가 함께 나오는 곳은 레벨 그래프뿐이다. 단계 상세 영역은 선택한 단계 하나의 색만 쓴다.
+
 ### Examples (illustrative)
 
 > 표준 화면 10종을 학습 플랫폼 맥락으로 재해석. 각 `ex-*`는 위 기본 컴포넌트를 조합한다.
@@ -822,7 +1008,29 @@ font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFon
 
 ## Iconography & Imagery
 
-- **아이콘**: 라인 아이콘 1.5~2px 스트로크, 둥근 끝(round cap/join). 기본 24px, 작은 UI 20px. 색은 `{colors.ink-secondary}` 또는 브랜드색. 추천 세트: Lucide, Phosphor(Regular).
+### ITC 아이콘 (`assets/icons/`)
+
+Figma 'Icon_component'의 공식 아이콘 39종을 SVG로 옮겨 두었다. **아이콘이 필요하면 이 세트를 먼저 쓴다.** 24px 그리드, 2px 두께 선을 면으로 만든 형태(링크만 선), 둥근 끝. 색은 `currentColor`라 글자색(`color`)을 따른다.
+
+| 용도 | 아이콘 이름 |
+|---|---|
+| 말하기 · 듣기 · 소리 | `microphone`(녹음 · 말하기), `headphone`(듣기), `sound-line`(소리 재생 · 스피커), `soundwave`(음성 인식 중 · 파형) |
+| 재생 제어 | `play`, `pause`, `stop`, `retry`(다시 하기) |
+| 학습 · 문서 | `book`(교재 · 커리큘럼), `write`(쓰기 · 작성), `pencil`(수정), `report`(리포트 · 성적표), `print`, `qr-code` |
+| 상태 표시 (원형) | `mark-check`(완료 · 정답), `mark-check-outline`(체크 항목 · 미완료), `mark-close`(오답 · 오류), `mark-plus`(추가), `mark-question`(도움말), `warning-outline`(주의) |
+| 기본 동작 | `check`, `close`, `search`, `send`(보내기), `upload`, `copy`, `link`, `menu`, `question`, `lock-filled`(잠김 · 회원 전용) |
+| 이동 | `arrow-prev` · `arrow-next`(← →, 이전 · 다음), `arrow-left` · `arrow-right` · `arrow-up` · `arrow-down`(꺾쇠, 펼치기 · 넘기기), `arrow-review`(작은 삼각형, 더보기 · 펼침 표시) |
+| 텍스트 편집기 | `bold`, `strikethrough` |
+
+- **넣는 법**: HTML에는 SVG 코드를 그대로 붙여 넣는다(인라인). `fill="currentColor"`라 부모의 `color`로 색이 바뀐다. 여러 번 쓰면 `<symbol id="itc-이름">`으로 한 번 정의하고 `<svg class="i"><use href="#itc-이름"/></svg>`로 쓴다. 파일 주소: `https://itcenglish-org.github.io/itc-design-guide/assets/icons/<이름>.svg`
+- **크기**: 기본 24px, 작은 UI 20px, 카드 · 강조 32~48px. 늘이거나 찌그러뜨리지 않는다.
+- **색**: 기본 `{colors.ink-secondary}`, 활성 · 강조는 `{colors.primary}`, 파란 면 위에서는 흰색. 틴트 박스 안에서는 그 틴트의 진한 색(`--itc-tint-1-ink` 등).
+- `mark-*` 아이콘의 체크 · X 표시는 흰색으로 뚫려 있다. 흰 · 밝은 배경에서 쓴다.
+- 세트에 없는 아이콘만 Lucide에서 비슷한 모양을 골라 **2px 선 · 둥근 끝 · 24px**로 맞춰 쓴다. 한 화면에서 다른 아이콘 세트(이모지 포함)를 섞지 않는다.
+- 아이콘을 새로 그리거나 모양을 바꾸지 않는다. 새 아이콘이 필요하면 디자인팀에 Figma 추가를 요청한다.
+
+### 이미지 · 일러스트
+
 - **사진**: 밝고 자연광 위주, 실제 수업 · 대화 장면. 과도한 필터 금지. 텍스트를 올릴 때는 `rgba(0,0,0,0.4)` 이상의 오버레이.
 - **일러스트**: 심볼 3색 + `{colors.ink}` 라인만 사용하는 플랫 스타일. 원 · 말풍선 형태를 반복 모티프로.
 
@@ -980,28 +1188,35 @@ ITC영어의 핵심 아이덴티티를 직관적으로 전달하기 위해 **선
 ## Do's and Don'ts
 
 ### Do
-- 기본은 항상 **ITC영어 테마**를 쓴다. 요청에 ITC통역스쿨 · ITC통역대학 브랜드 이름이 명시된 경우에만 `themes:`의 토큰을 교체한다 (주제가 통역이라는 이유만으로 바꾸지 않는다).
+- 기본은 항상 **ITC영어 테마**를 쓴다. 요청에 **'통역스쿨 브랜드' · '통역대학 브랜드'**라는 말이 있을 때만 `themes:`의 토큰을 교체한다. 'ITC 통역스쿨 커리큘럼'처럼 과정 이름만 있거나 주제가 통역이라는 이유로는 바꾸지 않는다.
 - `{colors.primary}`는 버튼 · 링크 · 선택 상태 같은 **액션**에만 쓴다.
 - 전환 CTA(레벨테스트, 상담 신청)에는 `button-accent`를 쓰되 한 화면에 하나만 둔다.
 - 심볼 3색(`{colors.brand-sky}`, `{colors.brand-green}`, `{colors.brand-orange}`)은 아이콘 · 일러스트 · 배지 · 틴트 배경에서 브랜드 개성을 담당하게 한다.
+- 파란 배경(`{colors.brand-sky}` · `{colors.brand-blue}` · `{colors.primary}` 등) 위 글자는 흰색으로 쓴다 (`Colors`의 '파란 배경 위 글자' 표 기준).
+- 본문 · UI 글자는 KoPub 돋움(500 · 700), 포스터 · 배너 · SNS 이미지의 큰 제목만 Gmarket Sans로 쓴다.
+- 아이콘은 `assets/icons/`의 ITC 아이콘을 먼저 쓴다.
 - 모든 한글 텍스트에 `word-break: keep-all`, 제목에는 음수 자간을 명시적으로 적용한다.
 - 섹션은 여백과 `{colors.canvas}` / `{colors.canvas-soft}` 교차로 구분한다.
-- 로고는 `assets/logos/`의 제공 파일만, 배경에 맞는 버전(기본/화이트)으로 쓴다.
-- 대비 기준 WCAG AA(본문 4.5:1, 큰 글자 3:1)를 지킨다.
+- 로고는 `assets/logos/`의 제공 파일만, 배경에 맞는 버전(기본/화이트)으로 쓴다. 좁은 자리 · 파비콘 · 프로필에는 심볼 단독 파일을 쓴다.
+- 대비는 WCAG AA(본문 4.5:1, 큰 글자 3:1)를 기준으로 하되, 파란 배경 위 흰 글자는 '파란 배경 위 글자' 표를 따른다.
+- 커리큘럼 · 레벨 화면에서는 단계색(`stage-*`)으로 단계를 구분하고, 같은 단계는 과정이 달라도 같은 색을 쓴다.
 - 푸터 사업자 정보는 운영 주체(본사 `(주)아이티씨교육` / 지점 `ITC영어 XX점`)에 맞춰 쓰고, 어느 쪽인지 모르면 먼저 묻는다.
 - ITC영어 · ITC통역스쿨 디자인을 만들기 전에 대표 캐릭터를 쓸지 먼저 묻는다 (`Characters`의 판단 순서). 공개수업 · 방학 공지 같은 A 유형은 '넣기'를 첫 번째 선택지로 둔다 ('추천' 표시는 붙이지 않는다).
 - 캐릭터를 응용할 때는 원형을 유지하고 파츠(모자 · 소품 · 겉옷 · 효과)만 더한다.
 - 캐릭터가 들어간 시안을 보여준 뒤에는 채팅창에 "포즈, 의상, 표정 등 바꾸고 싶은 부분을 말씀해 주시면 수정해 드릴게요" 안내를 출력한다 (`Characters`의 배리에이션 안내).
 
 ### Don't
-- `{colors.brand-sky}`(#00aaff)나 `{colors.brand-orange}`(#ffaa00) 위에 흰 글자를 올리지 않는다 — 대비 미달.
-- 오렌지 버튼에 흰 글자를 쓰지 않는다 — 항상 `{colors.on-accent}`.
-- 통역스쿨 · 통역대학 화면에 ITC영어 블루나 그린을 섞지 않는다 (브랜드 혼동). 세 브랜드의 프라이머리를 한 화면에서 섞지 않는다. 예외: 통역스쿨 화면의 대표 캐릭터 본체 색.
+- 파란 배경 위 글자를 명도 대비 계산만 보고 검정 · 진회색으로 바꾸지 않는다.
+- 오렌지 · 노랑 면(`{colors.brand-orange}`, `{colors.accent}`, `{colors.program-junior}`)에 흰 글자를 쓰지 않는다 — 항상 `{colors.on-accent}`.
+- 통역스쿨 · 통역대학 화면에 ITC영어 블루나 그린을 섞지 않는다 (브랜드 혼동). 세 브랜드의 프라이머리를 한 화면에서 섞지 않는다. 예외: 통역스쿨 화면의 대표 캐릭터 본체 색, ITC영어 커리큘럼 맵의 과정 구분색(`program-*`).
+- 단계색 · 과정색으로 버튼 · 링크를 칠하지 않는다.
 - 입력 필드를 알약형으로 만들지 않는다 — 필드는 `{rounded.md}`.
 - 진하고 짧은 그림자(`0 2px 4px rgba(0,0,0,0.3)` 같은)를 쓰지 않는다.
-- 본문을 600 이상 굵기로 쓰거나 16px보다 작게 쓰지 않는다 (캡션 · 메타 정보 제외).
+- 본문을 Bold(700)로 쓰거나 16px보다 작게 쓰지 않는다 (캡션 · 메타 정보 제외). KoPub 돋움에 없는 굵기(400 · 600 · 800 등)를 지정하지 않는다.
+- Gmarket Sans를 본문 · 버튼 · 표 · 일반 웹페이지 제목에 쓰지 않는다. 두 서체 외 다른 서체(Pretendard, 나눔고딕 등)를 쓰지 않는다.
+- 다른 아이콘 세트 · 이모지를 ITC 아이콘과 섞거나, ITC 아이콘 모양을 바꾸지 않는다.
 - `{colors.ink-faint}`를 읽어야 하는 정보에 쓰지 않는다.
-- 로고 색 변경, 늘이기, 그림자, 외곽선, 임의 재조합을 하지 않는다.
+- 로고 색 변경, 늘이기, 그림자, 외곽선, 임의 재조합을 하지 않는다. 심볼 옆에 글자를 붙여 새 로고처럼 만들지 않는다.
 - 상호 · 대표자 · 사업자등록번호 같은 사업자 정보를 지어내지 않는다. 지점 사이트에 본사 사업자 정보를 넣지 않는다.
 - 모든 디자인에 캐릭터를 습관적으로 넣지 않는다. 약관 · 결제 · 오류 안내 같은 C 유형과 통역대학 디자인에는 넣지 않는다.
 - 캐릭터의 본체 색 · 머리 형태 · 비율을 바꾸거나, 선생님의 안경 · 넥타이 · 3색 헤어캡, 학생의 헤드폰을 벗기거나 완전히 가리지 않는다.
@@ -1014,28 +1229,35 @@ CSS 구현은 이 문서의 토큰을 그대로 옮긴 `css/` 폴더의 파일�
 
 | 파일 | 내용 |
 |---|---|
-| `css/itc-tokens.css` | CSS 변수(`--itc-*`)와 브랜드 테마 (`[data-brand="school"]`, `[data-brand="college"]`) |
-| `css/itc-base.css` | 본문 기본값(Pretendard, keep-all, 자간), 아이콘 `svg.i`, 타이포 유틸리티 `.t-*` |
-| `css/itc-components.css` | `.btn-*`, `.badge`, `.input`, `.table`, `.alert`, `.toast`, `.bubble`, `.f-card`, `.c-card`, `.p-card`, `.cta-band` |
-| `css/itc.css` | 위 3개를 합친 번들 (빌드 산출물, 배포 사이트에서 제공) |
+| `css/itc-fonts.css` | 글꼴 불러오기 (KoPub 돋움 · Gmarket Sans, 다이나믹 서브셋) |
+| `css/itc-tokens.css` | CSS 변수(`--itc-*`), 단계 · 과정색, 브랜드 테마 (`[data-brand="school"]`, `[data-brand="college"]`) |
+| `css/itc-base.css` | 본문 기본값(KoPub 돋움 500, keep-all, 자간), 아이콘 `svg.i`, 타이포 유틸리티 `.t-*` · 포스터 제목 `.t-poster-*` |
+| `css/itc-components.css` | `.btn-*`, `.badge`, `.input`, `.table`, `.alert`, `.toast`, `.bubble`, `.f-card`, `.c-card`, `.p-card`, `.cta-band`, 커리큘럼 맵 `.cm-*` |
+| `css/itc.css` | 위 4개를 합친 번들 (빌드 산출물, 배포 사이트에서 제공). 글꼴도 함께 불러온다 |
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://itcenglish-org.github.io/itc-design-guide/css/itc.css">
 
-<!-- 통역 브랜드 페이지는 html에 data-brand 지정 -->
+<!-- 아이콘: SVG를 인라인으로 넣고 class="i" (크기 24px, 색은 color) -->
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><!-- assets/icons/microphone.svg 내용 --></svg>
+
+<!-- 통역 브랜드 테마는 '통역스쿨 브랜드' · '통역대학 브랜드' 요청일 때만 html에 data-brand 지정 -->
 <html lang="ko" data-brand="school">   <!-- 또는 "college", 생략하면 ITC영어 -->
 ```
 
 핵심 변수:
 
 ```css
+var(--itc-font)           /* KoPub 돋움 — 본문 · UI */
+var(--itc-font-display)   /* Gmarket Sans — 포스터 · 배너 제목 전용 */
 var(--itc-primary)        /* 버튼 · 링크 */
 var(--itc-primary-active) /* hover · pressed */
 var(--itc-primary-tint)   /* 선택 배경 · 배지 */
 var(--itc-brand-band)     /* 히어로 배경 */
 var(--itc-accent)         /* 전환 CTA, 글자는 var(--itc-on-accent) */
 var(--itc-cta-radius)     /* ITC영어 9999px, 통역 브랜드 8px */
+var(--itc-stage-beginner|pre|inter|advanced)[-ink|-tint]   /* 커리큘럼 단계색 */
+var(--itc-program-junior|speaking|biz|college)             /* 과정 구분색 */
 var(--itc-ink) var(--itc-ink-secondary) var(--itc-ink-muted) var(--itc-ink-faint)
 var(--itc-canvas) var(--itc-canvas-soft) var(--itc-hairline)
 var(--itc-radius-md|lg|xl|xxl|full)  var(--itc-shadow-1|2|3)  var(--itc-focus-ring)

@@ -3,6 +3,7 @@
  * ITC Design Guide build
  *
  *   dist/site/                         GitHub Pages 배포물 (미리보기 + css + assets + DESIGN-ITC.md + downloads/)
+ *                                      css/itc.css = itc-fonts + itc-tokens + itc-base + itc-components 한 파일
  *   dist/bundle/itc-design-guide/      첨부·스킬용 폴더 (SKILL.md, DESIGN-ITC.md, css, assets, 단독 실행 preview.html)
  *   dist/itc-design-guide-vX.Y.Z.zip   위 폴더의 zip (GitHub Release 첨부용)
  *
@@ -42,7 +43,8 @@ const dist = r('dist');
 fs.rmSync(dist, { recursive: true, force: true });
 const site = path.join(dist, 'site');
 
-const cssFiles = ['itc-tokens.css', 'itc-base.css', 'itc-components.css'];
+// itc-fonts.css의 @import는 파일 맨 앞에 있어야 하므로 항상 첫 번째
+const cssFiles = ['itc-fonts.css', 'itc-tokens.css', 'itc-base.css', 'itc-components.css'];
 fs.cpSync(r('css'), path.join(site, 'css'), { recursive: true });
 fs.cpSync(r('assets'), path.join(site, 'assets'), { recursive: true });
 fs.copyFileSync(r('DESIGN-ITC.md'), path.join(site, 'DESIGN-ITC.md'));
@@ -52,7 +54,21 @@ const banner = `/*! ITC Design Guide v${version} · https://github.com/itcenglis
 write(path.join(site, 'css/itc.css'),
   banner + cssFiles.map((f) => `\n/* ── ${f} ── */\n` + read(`css/${f}`).replace(/^\/\*![\s\S]*?\*\/\n*/, '')).join(''));
 
-const indexHtml = read('site/index.html').replaceAll('{{VERSION}}', version);
+// ITC 아이콘 스프라이트: assets/icons/*.svg → <symbol id="itc-이름"> (미리보기 페이지에 한 번 넣고 <use>로 쓴다)
+// stroke="none": svg.i의 선 스타일이 면 아이콘에 번지지 않게 막는다
+const iconNames = fs.readdirSync(r('assets/icons')).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4)).sort();
+if (!iconNames.length) fail('assets/icons에 SVG가 없습니다.');
+const iconSymbols = iconNames.map((n) => {
+  const body = (read(`assets/icons/${n}.svg`).match(/<svg[^>]*>([\s\S]*?)<\/svg>/) || [])[1];
+  if (!body) fail(`assets/icons/${n}.svg 를 읽을 수 없습니다.`);
+  return `  <symbol id="itc-${n}" viewBox="0 0 24 24" fill="none" stroke="none">${body.trim().replace(/\s*\n\s*/g, '')}</symbol>`;
+});
+const iconSprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">\n${iconSymbols.join('\n')}\n</svg>`;
+
+const indexHtml = read('site/index.html')
+  .replaceAll('{{VERSION}}', version)
+  .replace('<!-- {{ITC_ICONS}} -->', iconSprite);
+if (indexHtml.includes('{{ITC_ICONS}}')) fail('아이콘 자리표시자를 바꾸지 못했습니다.');
 write(path.join(site, 'index.html'), indexHtml);
 write(path.join(site, '.nojekyll'), '');
 

@@ -1,0 +1,10 @@
+/*!
+ * ITC Design Guide — Fonts
+ * 기본 서체 KoPub 돋움(Light 300 · Medium 500 · Bold 700), 포스터 · 배너 제목용 Gmarket Sans(300 · 500 · 700).
+ * 화면에 쓰인 글자만 내려받는 다이나믹 서브셋. 외부 저장소가 바뀌어도 영향이 없도록 커밋을 고정해 둔다.
+ * KoPub 서체: (사)한국출판인회의 무료 배포 — 수정 · 변형 · 판매 금지 (https://www.kopus.org/biz-electronic-font2/)
+ * Gmarket Sans: G마켓 무료 배포 — 수정 · 재배포 가능 (https://corp.gmarket.com/fonts/)
+ * Source of truth: DESIGN-ITC.md · https://github.com/itcenglish-org/itc-design-guide
+ */
+@import url("https://cdn.jsdelivr.net/gh/fonts-archive/KoPubDotum@295e0fc83931fda749f129b6690c0fa93f798007/subsets/KoPubDotum-dynamic-subset.css");
+@import url("https://cdn.jsdelivr.net/gh/fonts-archive/GmarketSans@6e540c26aa0aef8a3316eff984d614647cd7340f/subsets/GmarketSans-dynamic-subset.css");

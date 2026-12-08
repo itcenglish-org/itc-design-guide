@@ -9,6 +9,14 @@
 ## [Unreleased]
 
 ### Added
+- `assets/icons/`: Figma 'Icon_component'의 ITC 아이콘 39종 (24px, `currentColor`). `DESIGN-ITC.md`에 `icons:` 목록과 용도 · 크기 · 색 규칙, 미리보기에 아이콘 목록(누르면 SVG 복사)
+- `css/itc-fonts.css`: KoPub 돋움 · Gmarket Sans 불러오기 (jsDelivr, 커밋 고정). 합본 `itc.css`에도 포함
+- Gmarket Sans 포스터 제목 스타일 `.t-poster-1` · `.t-poster-2` · `.t-poster-label`, `--itc-font-display` — 포스터 · 배너 · SNS 이미지의 큰 제목 전용
+- 커리큘럼 단계색 `stage-beginner|pre|inter|advanced` (+ `-ink`, `-tint`)와 과정색 `program-junior|speaking|biz|college`
+- 커리큘럼 맵 컴포넌트 `.cm-*` (과정 카드, 과정 탭, 레벨 그래프, 단계 머리, 성취 목표, 수업 흐름 카드) — itcenglish.com 스피킹 커리큘럼 맵을 가이드에 맞춰 정리
+- 미리보기: 'Sample · 커리큘럼 맵' 샘플, 파란 배경 위 글자 예시, 커리큘럼 색, Gmarket Sans 포스터 예시, 로고 파일 4종 · 심볼 단독 사용 6가지(파비콘, 앱 아이콘, SNS 프로필, AI 아바타, 좁은 헤더, 파란 배경) · 크기 · 로고 Don'ts
+- `DESIGN-ITC.md`: '심볼 단독 사용' 규칙 (쓰는 곳 · 크기 · 배경)
+- 대표 캐릭터 덕구 · ITC 선생님 가이드 (`DESIGN-ITC.md` Characters, `assets/characters/`) — 디자인팀
 - `DESIGN-ITC.md`: 푸터 사업자 표기 규칙 — 본사 `(주)아이티씨교육` / 지점(개인사업자) `ITC영어 XX점`, 운영 주체를 모르면 먼저 묻고 사업자 정보는 지어내지 않음 (`business:` 토큰 추가)
 - `MAINTAINING.md`: 디자인팀용 저장소 관리 가이드 (README에 있던 폴더 구조 · 개발 · 수정 · 배포 흐름 · 웹 프로젝트 CSS 적용 · 최초 설정을 옮김)
 
@@ -19,6 +27,16 @@
 - zip 안내문(`scripts/bundle-readme.md`)을 README와 맞춤: "디자인해줘" 요청 예시, 사용 중인 프로젝트에 적용, 브랜드 · 푸터 안내
 - 미리보기 샘플 푸터의 상호를 `(주)ITC`에서 `(주)아이티씨교육`(본사 예시)으로 수정
 - 미리보기 샘플 문구의 수업 정원을 6명에서 4명으로 수정
+- **기본 글꼴을 Pretendard에서 KoPub 돋움으로 변경.** KoPub 돋움은 300 · 500 · 700 세 굵기라 본문 500, 제목 · 버튼 · 강조 700으로 맞춤 (기존 600 · 800 → 700)
+- **통역 브랜드 테마 선택을 더 엄격하게**: '통역스쿨 브랜드' · '통역대학 브랜드'처럼 '브랜드'라는 말이 있을 때만 적용. 'ITC 통역스쿨' · 'ITC 통역대학'은 ITC영어 안의 과정 이름이기도 하므로 이름만 있으면 ITC영어 (README · `SKILL.md` · `DESIGN-ITC.md` · zip 안내문)
+- 미리보기에서 통역스쿨 · 통역대학 테마 전환 버튼을 없애고 ITC영어만 표시. 내부 확인용으로 `?brand=school` · `?brand=college` 주소는 남김
+- **파란 배경 위 글자는 흰색이 기본**: 명도 대비 계산에서 검정이 조금 높게 나와도 파란 면에 검정 글자를 쓰지 않도록 기준 정리 (#0068c4 · #0077d9 · #0182ea · #0873ff는 모든 글자 흰색, #00aaff는 16px 이상만 흰색). 오렌지 · 노랑 위는 그대로 진한 글자
+- 미리보기 아이콘을 ITC 아이콘으로 교체 (세트에 없는 모양만 Lucide 유지)
+- `svg.i` 안의 면 아이콘에는 선을 긋지 않도록 수정 (인라인으로 넣어도 굵어지지 않음)
+
+### Fixed
+- `package.json` 버전을 `DESIGN-ITC.md`와 같은 1.1.0으로 맞춤. 버전이 달라 12월 3일 이후 GitHub Pages 배포가 모두 실패하고 있었음
+- 미리보기 샘플 푸터 로고가 태블릿 · 모바일 폭에서 가로로 늘어나던 문제
 
 ## [1.0.0] - 2026-12-02
 

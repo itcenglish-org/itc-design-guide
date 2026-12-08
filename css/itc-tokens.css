@@ -22,6 +22,30 @@
   --itc-interp-secondary-light: #ffcb00;
   --itc-interp-secondary-dark: #ea6d3d;
 
+  /* ── 커리큘럼 단계색 (레벨 그래프 · 단계 구분 전용) — fill: 막대 · 큰 면 / ink: 흰 배경 위 글자 / tint: 배경 ── */
+  --itc-stage-beginner: #ffaa00;           /* Beginner · 1~3단계 */
+  --itc-stage-beginner-ink: #b35c00;
+  --itc-stage-beginner-tint: #fff6e5;
+  --itc-stage-pre: #63bd46;                /* Pre-Intermediate · 4~6단계 */
+  --itc-stage-pre-ink: #2f7d1f;
+  --itc-stage-pre-tint: #eef8ea;
+  --itc-stage-inter: #00aaff;              /* Intermediate · 7~9단계 */
+  --itc-stage-inter-ink: #0077d9;
+  --itc-stage-inter-tint: #e6f6ff;
+  --itc-stage-advanced: #007799;           /* Advanced · 10~12단계 */
+  --itc-stage-advanced-ink: #007799;
+  --itc-stage-advanced-tint: #e5f4f7;
+
+  /* ── 과정(프로그램) 구분색 (커리큘럼 맵 · 과정 비교 전용) ── */
+  --itc-program-junior: #ffc000;           /* ITC 주니어 — 글자는 ink */
+  --itc-program-junior-ink: #b35c00;
+  --itc-program-speaking: #00aaff;         /* ITC 통역스쿨 12단계 스피킹 과정 */
+  --itc-program-speaking-ink: #0077d9;
+  --itc-program-biz: #0873ff;              /* 비즈 잉글리시 */
+  --itc-program-biz-ink: #0873ff;
+  --itc-program-college: #893e4b;          /* ITC 통역대학 과정 */
+  --itc-program-college-ink: #893e4b;
+
   /* ── 테마 역할 색 (컴포넌트는 이 이름만 참조) — 기본: ITC영어 ── */
   --itc-primary: #0077d9;
   --itc-primary-active: #0068c4;
@@ -93,8 +117,9 @@
   --itc-shadow-3: 0 24px 64px rgba(0,0,0,.16);
   --itc-focus-ring: 0 0 0 3px rgba(0,170,255,.35);
 
-  /* ── 글꼴 · 모션 ── */
-  --itc-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  /* ── 글꼴 · 모션 (글꼴 파일은 itc-fonts.css) ── */
+  --itc-font: "KoPub Dotum", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --itc-font-display: "Gmarket Sans", "KoPub Dotum", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   --itc-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --itc-ease: 150ms ease-out;
 }
