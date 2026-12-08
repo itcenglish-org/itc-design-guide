@@ -43,23 +43,30 @@
     <div class="pv-head"><span class="num">01</span><h2>Colors</h2><p>ITC영어 기본 테마 · 심볼 3색</p></div>
 
     <div class="panel">
-      <h3>Brand · 공식 컬러가이드</h3>
-      <div class="family">
-        <div class="fam" data-fam="english">
-          <div class="fam-name">ITC영어</div>
-          <div class="bars"><div class="big" style="background:#00aaff"></div><div style="background:#63bd46"></div><div style="background:#ffaa00"></div><div style="background:#0182ea"></div><div style="background:#4d4d4d"></div></div>
-          <div class="hex"><span>#00aaff sky</span><span>#63bd46 green</span><span>#ffaa00 orange</span><span>#0182ea banner blue</span><span>#4d4d4d gray</span></div>
-        </div>
-        <div class="fam" data-fam="school">
-          <div class="fam-name">ITC통역스쿨</div>
-          <div class="bars"><div class="big" style="background:#006581"></div><div style="background:#0584a4"></div><div style="background:#004b5e"></div><div style="background:#ff9e00"></div><div style="background:#ffcb00"></div><div style="background:#ea6d3d"></div></div>
-          <div class="hex"><span>#006581</span><span>#0584a4</span><span>#004b5e</span><span>#ff9e00</span><span>#ffcb00</span><span>#ea6d3d</span></div>
-        </div>
-        <div class="fam" data-fam="college">
-          <div class="fam-name">ITC통역대학</div>
-          <div class="bars"><div class="big" style="background:#893e4b"></div><div style="background:#b44f57"></div><div style="background:#612839"></div><div style="background:#ff9e00"></div><div style="background:#ffcb00"></div><div style="background:#ea6d3d"></div></div>
-          <div class="hex"><span>#893e4b</span><span>#b44f57</span><span>#612839</span><span>#ff9e00</span><span>#ffcb00</span><span>#ea6d3d</span></div>
-        </div>
+      <h3>Brand · <span id="famName">ITC영어</span> 공식 컬러가이드</h3>
+      <!-- 칩 글자색 = 그 배경 위에 쓰는 글자색 -->
+      <div class="sw-row fam" data-fam="english">
+        <div class="sw"><div class="chip" style="background:#00aaff;color:#fff">Aa</div><div class="meta"><b>brand-sky</b><span>#00aaff · 심볼 · 아이콘 · 강조</span></div></div>
+        <div class="sw"><div class="chip" style="background:#63bd46;color:#1f1f1f">Aa</div><div class="meta"><b>brand-green</b><span>#63bd46 · 성장 · 완료 장식</span></div></div>
+        <div class="sw"><div class="chip" style="background:#ffaa00;color:#1f1f1f">Aa</div><div class="meta"><b>brand-orange</b><span>#ffaa00 · CTA · NEW 태그</span></div></div>
+        <div class="sw"><div class="chip" style="background:#0182ea;color:#fff">Aa</div><div class="meta"><b>brand-blue</b><span>#0182ea · 히어로 · 배너 배경</span></div></div>
+        <div class="sw"><div class="chip" style="background:#4d4d4d;color:#fff">Aa</div><div class="meta"><b>brand-gray</b><span>#4d4d4d · 워드마크 · 보조 본문</span></div></div>
+      </div>
+      <div class="sw-row fam" data-fam="school">
+        <div class="sw"><div class="chip" style="background:#006581;color:#fff">Aa</div><div class="meta"><b>school-primary</b><span>#006581 · 버튼 · 링크</span></div></div>
+        <div class="sw"><div class="chip" style="background:#0584a4;color:#fff">Aa</div><div class="meta"><b>school-primary-light</b><span>#0584a4 · 히어로 배경</span></div></div>
+        <div class="sw"><div class="chip" style="background:#004b5e;color:#fff">Aa</div><div class="meta"><b>school-primary-dark</b><span>#004b5e · hover · pressed</span></div></div>
+        <div class="sw"><div class="chip" style="background:#ff9e00;color:#000">Aa</div><div class="meta"><b>interp-secondary</b><span>#ff9e00 · 전환 CTA</span></div></div>
+        <div class="sw"><div class="chip" style="background:#ffcb00;color:#000">Aa</div><div class="meta"><b>interp-secondary-light</b><span>#ffcb00 · 장식 · 강조</span></div></div>
+        <div class="sw"><div class="chip" style="background:#ea6d3d;color:#000">Aa</div><div class="meta"><b>interp-secondary-dark</b><span>#ea6d3d · CTA pressed</span></div></div>
+      </div>
+      <div class="sw-row fam" data-fam="college">
+        <div class="sw"><div class="chip" style="background:#893e4b;color:#fff">Aa</div><div class="meta"><b>college-primary</b><span>#893e4b · 버튼 · 링크</span></div></div>
+        <div class="sw"><div class="chip" style="background:#b44f57;color:#fff">Aa</div><div class="meta"><b>college-primary-light</b><span>#b44f57 · 히어로 배경</span></div></div>
+        <div class="sw"><div class="chip" style="background:#612839;color:#fff">Aa</div><div class="meta"><b>college-primary-dark</b><span>#612839 · hover · pressed</span></div></div>
+        <div class="sw"><div class="chip" style="background:#ff9e00;color:#000">Aa</div><div class="meta"><b>interp-secondary</b><span>#ff9e00 · 전환 CTA</span></div></div>
+        <div class="sw"><div class="chip" style="background:#ffcb00;color:#000">Aa</div><div class="meta"><b>interp-secondary-light</b><span>#ffcb00 · 장식 · 강조</span></div></div>
+        <div class="sw"><div class="chip" style="background:#ea6d3d;color:#000">Aa</div><div class="meta"><b>interp-secondary-dark</b><span>#ea6d3d · CTA pressed</span></div></div>
       </div>
     </div>
 
@@ -718,6 +725,7 @@ function renderCourses(list){
 function setBrand(b){
   document.documentElement.dataset.brand=b;
   document.querySelectorAll('.fam').forEach(f=>f.classList.toggle('is-active',f.dataset.fam===b));
+  document.getElementById('famName').textContent={english:'ITC영어',school:'ITC통역스쿨',college:'ITC통역대학'}[b];
   document.querySelectorAll('img[data-logo]').forEach(img=>img.src=LOGOS[b][img.dataset.logo]);
   document.querySelectorAll('[data-avatar]').forEach(a=>{
     a.innerHTML=b==='english'?`<img src="${SYMBOL}" alt="">`:'AI';
