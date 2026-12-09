@@ -6,9 +6,14 @@
 - **MINOR**: 새 토큰 · 컴포넌트 · 로고 추가 (기존 사용처는 그대로 동작)
 - **PATCH**: 값 미세 조정, 문서 · 미리보기 수정, 오타
 
+> 정식 공개 전(pre-release)에는 기존 사용처가 깨지는 변경도 **MINOR**만 올립니다. MAJOR는 정식 공개 이후부터 적용합니다.
+
 ## [Unreleased]
 
-> 통역대학 브랜드 컬러 교체가 있으므로 다음 버전은 **2.0.0**입니다.
+## [1.2.0] - 2026-12-09
+
+### Added
+- 통역대학 색 토큰 `college-secondary` · `college-tertiary` · `college-quaternary` · `college-sub-1~4` · `college-gray-0~5` · `college-black` (`--itc-college-*`)
 
 ### Changed
 - **ITC통역대학 팔레트를 Figma '통역대학 시안' Style Guide 기준으로 교체**
@@ -20,9 +25,6 @@
 - 미리보기 Neutrals 패널이 현재 테마의 값을 보여 줌
 - 미리보기 Colors의 'Brand · 공식 컬러가이드'를 Theme roles와 같은 스와치 카드(색 · 이름 · hex · 용도)로 바꿈. 칩 글자는 그 배경에 쓰는 글자색
 - 미리보기 스와치 칩 글자를 16px로 키움 (스카이 블루 위 흰 글자 16px 이상 규칙에 맞춤)
-
-### Added
-- 통역대학 색 토큰 `college-secondary` · `college-tertiary` · `college-quaternary` · `college-sub-1~4` · `college-gray-0~5` · `college-black` (`--itc-college-*`)
 
 ### Removed
 - `college-primary-light` (`--itc-college-primary-light`) — 새 팔레트에 밝은 톤이 없어 삭제. 히어로 배경은 `college-primary`를 씀

@@ -1,5 +1,5 @@
 ---
-version: 1.1.0
+version: 1.2.0
 name: ITC Design Guide
 description: ITC 브랜드 패밀리(ITC영어 · ITC통역스쿨 · ITC통역대학)의 웹 디자인 시스템. 흰 캔버스 위에 KoPub 돋움 타이포와 ITC영어 심볼의 3색(스카이 블루 · 그린 · 오렌지)을 쓰는 밝고 친근한 학습 브랜드. 포스터 · 배너 제목에만 Gmarket Sans를 쓴다. 기본은 항상 ITC영어이고, 통역 브랜드 테마(틸 / 버건디)는 요청에 '통역스쿨 브랜드' · '통역대학 브랜드'라는 말이 있을 때만 쓴다. 아이콘은 `assets/icons/`의 ITC 아이콘 39종을 쓴다. 대표 캐릭터 덕구(학생) · ITC 선생님은 ITC영어 · ITC통역스쿨에서 쓰며, 디자인 전에 사용 여부를 사용자에게 묻고 넣는다(본문 `Characters`).
 
