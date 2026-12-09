@@ -533,7 +533,7 @@
 [data-program="junior"]   { --c:var(--itc-program-junior); --c-ink:var(--itc-program-junior-ink); --c-tint:var(--itc-stage-beginner-tint); --c-on:var(--itc-ink); }
 [data-program="speaking"] { --c:var(--itc-program-speaking); --c-ink:var(--itc-program-speaking-ink); --c-tint:var(--itc-primary-tint); --c-on:#fff; }
 [data-program="biz"]      { --c:var(--itc-program-biz); --c-ink:var(--itc-program-biz-ink); --c-tint:#e8f1ff; --c-on:#fff; }
-[data-program="college"]  { --c:var(--itc-program-college); --c-ink:var(--itc-program-college-ink); --c-tint:#f6ecee; --c-on:#fff; }
+[data-program="college"]  { --c:var(--itc-program-college); --c-ink:var(--itc-program-college-ink); --c-tint:#f3ebed; --c-on:#fff; }
 
 /* 과정 카드 — 첫 카드(대표 과정)는 한 줄 전체 */
 .cm-programs {

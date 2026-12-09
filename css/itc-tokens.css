@@ -15,12 +15,27 @@
   --itc-school-primary: #006581;
   --itc-school-primary-light: #0584a4;
   --itc-school-primary-dark: #004b5e;
-  --itc-college-primary: #893e4b;
-  --itc-college-primary-light: #b44f57;
-  --itc-college-primary-dark: #612839;
-  --itc-interp-secondary: #ff9e00;
+  --itc-interp-secondary: #ff9e00;         /* 통역스쿨 세컨더리 */
   --itc-interp-secondary-light: #ffcb00;
   --itc-interp-secondary-dark: #ea6d3d;
+
+  /* ITC통역대학 (Figma '통역대학 시안' Style Guide) */
+  --itc-college-primary: #65001e;
+  --itc-college-primary-dark: #4d0017;     /* 파생 톤 — hover · pressed */
+  --itc-college-secondary: #538aa7;
+  --itc-college-tertiary: #2f4157;
+  --itc-college-quaternary: #4d6a4e;
+  --itc-college-sub-1: #ad9379;
+  --itc-college-sub-2: #2f4157;
+  --itc-college-sub-3: #687157;
+  --itc-college-sub-4: #859662;
+  --itc-college-gray-0: #f4f4f4;           /* Bg 2 */
+  --itc-college-gray-1: #dddddd;           /* Line 3 */
+  --itc-college-gray-2: #d9d9d9;
+  --itc-college-gray-3: #bababa;           /* Line 2 · Text 4 */
+  --itc-college-gray-4: #a9a9a9;           /* Btn 3 · Text 3 */
+  --itc-college-gray-5: #646464;           /* Btn 2 · Line 1 · Text 2 */
+  --itc-college-black: #212121;            /* Text 1 */
 
   /* ── 커리큘럼 단계색 (레벨 그래프 · 단계 구분 전용) — fill: 막대 · 큰 면 / ink: 흰 배경 위 글자 / tint: 배경 ── */
   --itc-stage-beginner: #ffaa00;           /* Beginner · 1~3단계 */
@@ -43,8 +58,8 @@
   --itc-program-speaking-ink: #0077d9;
   --itc-program-biz: #0873ff;              /* 비즈 잉글리시 */
   --itc-program-biz-ink: #0873ff;
-  --itc-program-college: #893e4b;          /* ITC 통역대학 과정 */
-  --itc-program-college-ink: #893e4b;
+  --itc-program-college: #65001e;          /* ITC 통역대학 과정 (= college-primary) */
+  --itc-program-college-ink: #65001e;
 
   /* ── 테마 역할 색 (컴포넌트는 이 이름만 참조) — 기본: ITC영어 ── */
   --itc-primary: #0077d9;
@@ -147,25 +162,32 @@
   --itc-deco-3: #ff9e00;
 }
 
-/* ITC통역대학 */
+/* ITC통역대학 — Figma '통역대학 시안' Style Guide. 그레이 · 글자색도 통역대학 값으로 바꾼다 */
 [data-brand="college"] {
-  --itc-primary: #893e4b;
-  --itc-primary-active: #612839;
-  --itc-primary-tint: #f6ecee;
-  --itc-brand-band: #b44f57;
-  --itc-accent: #ff9e00;
-  --itc-accent-active: #ea6d3d;
-  --itc-on-accent: #000000;
+  --itc-primary: #65001e;
+  --itc-primary-active: #4d0017;
+  --itc-primary-tint: #f3ebed;
+  --itc-brand-band: #65001e;
+  --itc-accent: #538aa7;
+  --itc-accent-active: #46758e;
+  --itc-on-accent: #ffffff;
   --itc-cta-radius: 8px;
-  --itc-focus-ring: 0 0 0 3px rgba(180,79,87,.35);
-  --itc-info: #612839;
-  --itc-tint-1: #f6ecee;
-  --itc-tint-1-ink: #612839;
-  --itc-tint-2: #fff6e5;
-  --itc-tint-2-ink: #9a5b00;
-  --itc-tint-3: #f5f7fa;
-  --itc-tint-3-ink: #4d4d4d;
-  --itc-deco-1: #b44f57;
-  --itc-deco-2: #ffcb00;
-  --itc-deco-3: #ff9e00;
+  --itc-focus-ring: 0 0 0 3px rgba(101,0,30,.3);
+  --itc-info: #65001e;
+  --itc-tint-1: #f3ebed;
+  --itc-tint-1-ink: #65001e;
+  --itc-tint-2: #eef3f6;
+  --itc-tint-2-ink: #2f4157;
+  --itc-tint-3: #edf0ed;
+  --itc-tint-3-ink: #4d6a4e;
+  --itc-deco-1: #538aa7;
+  --itc-deco-2: #4d6a4e;
+  --itc-deco-3: #ad9379;
+  --itc-canvas-soft: #f4f4f4;
+  --itc-hairline: #dddddd;
+  --itc-hairline-strong: #bababa;
+  --itc-ink: #212121;
+  --itc-ink-secondary: #646464;
+  --itc-ink-muted: #646464;
+  --itc-ink-faint: #a9a9a9;
 }

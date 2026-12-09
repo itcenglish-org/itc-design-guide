@@ -81,15 +81,28 @@ colors:
   school-primary: "#006581"
   school-primary-light: "#0584a4"
   school-primary-dark: "#004b5e"
-  # ITC통역대학 (공식 가이드)
-  college-primary: "#893e4b"
-  college-primary-light: "#b44f57"
-  college-primary-dark: "#612839"
-  # 통역 브랜드 공통 세컨더리 (공식 가이드)
+  # ITC통역스쿨 세컨더리 (공식 가이드)
   interp-secondary: "#ff9e00"
   interp-secondary-light: "#ffcb00"
   interp-secondary-dark: "#ea6d3d"
   on-interp-secondary: "#000000"
+  # ITC통역대학 (Figma '통역대학 시안' Style Guide) — 본문 `ITC통역대학`
+  college-primary: "#65001e"           # Primary — 버튼 · 링크 · 히어로 배경 (Btn 1)
+  college-primary-dark: "#4d0017"      # 파생 톤 — hover · pressed (Figma에 없음)
+  college-secondary: "#538aa7"         # Secondary — 전환 CTA (accent)
+  college-tertiary: "#2f4157"          # Tertiary
+  college-quaternary: "#4d6a4e"        # Quarternary
+  college-sub-1: "#ad9379"
+  college-sub-2: "#2f4157"             # Figma 값이 Tertiary와 같다
+  college-sub-3: "#687157"
+  college-sub-4: "#859662"
+  college-gray-0: "#f4f4f4"            # Bg 2 — 섹션 배경
+  college-gray-1: "#dddddd"            # Line 3 — 카드 보더 · 구분선
+  college-gray-2: "#d9d9d9"
+  college-gray-3: "#bababa"            # Line 2 · Text 4 — 입력 보더
+  college-gray-4: "#a9a9a9"            # Btn 3 · Text 3 — placeholder · 비활성 전용
+  college-gray-5: "#646464"            # Btn 2 · Line 1 · Text 2 — 보조 본문
+  college-black: "#212121"             # Text 1 — 제목 · 본문
   # 커리큘럼 단계색 — 레벨 그래프 · 단계 구분 전용 (막대 / 글자 · 라벨 / 배경). 본문 `Curriculum Colors`
   stage-beginner: "#ffaa00"            # Beginner · 1~3단계 (심볼 오렌지)
   stage-beginner-ink: "#b35c00"
@@ -107,7 +120,7 @@ colors:
   program-junior: "#ffc000"            # ITC 주니어 (위 글자는 ink)
   program-speaking: "#00aaff"          # ITC 통역스쿨 12단계 스피킹 과정
   program-biz: "#0873ff"               # 비즈 잉글리시
-  program-college: "#893e4b"           # ITC 통역대학 과정
+  program-college: "#65001e"           # ITC 통역대학 과정 (= college-primary)
 
 # ─── 브랜드 테마: 아래 토큰만 바꿔 끼우면 컴포넌트가 그대로 재사용된다 ───
 themes:
@@ -132,12 +145,20 @@ themes:
   itc-interpretation-college:
     primary: "{colors.college-primary}"
     primary-active: "{colors.college-primary-dark}"
-    brand-band: "{colors.college-primary-light}"
-    accent: "{colors.interp-secondary}"
-    on-accent: "{colors.on-interp-secondary}"
+    brand-band: "{colors.college-primary}"
+    accent: "{colors.college-secondary}"
+    on-accent: "{colors.on-primary}"
     logo: "{logos.itc-interpretation-college}"
     logo-on-band: "{logos.itc-interpretation-college-white}"
     cta-shape: "{rounded.md}"
+    # 통역대학만 그레이 · 글자색도 바꾼다
+    canvas-soft: "{colors.college-gray-0}"
+    hairline: "{colors.college-gray-1}"
+    hairline-strong: "{colors.college-gray-3}"
+    ink: "{colors.college-black}"
+    ink-secondary: "{colors.college-gray-5}"
+    ink-muted: "{colors.college-gray-5}"
+    ink-faint: "{colors.college-gray-4}"
 
 typography:
   # 기본 서체 KoPub 돋움 — Light 300 · Medium 500 · Bold 700 세 굵기만 있다
@@ -582,14 +603,41 @@ ITC영어의 파란 면(히어로 밴드, 버튼, 배너, 말풍선, 과정 카�
 ### ITC통역스쿨 (공식 가이드)
 - **Primary** `{colors.school-primary}` #006581 · **P-Light** `{colors.school-primary-light}` #0584a4 · **P-Dark** `{colors.school-primary-dark}` #004b5e
 - Text on P: #ffffff (6.6:1)
-
-### ITC통역대학 (공식 가이드)
-- **Primary** `{colors.college-primary}` #893e4b · **P-Light** `{colors.college-primary-light}` #b44f57 · **P-Dark** `{colors.college-primary-dark}` #612839
-- Text on P: #ffffff (7.4:1)
-
-### 통역 브랜드 공통 Secondary (공식 가이드)
 - **Secondary** `{colors.interp-secondary}` #ff9e00 · **S-Light** `{colors.interp-secondary-light}` #ffcb00 · **S-Dark** `{colors.interp-secondary-dark}` #ea6d3d
 - Text on S: #000000 (`{colors.on-interp-secondary}`) — 가이드 규정대로 세컨더리 위 글자는 검정.
+- 이 세컨더리(오렌지)는 통역스쿨 전용이다. 통역대학은 아래 팔레트의 Secondary를 쓴다.
+
+### ITC통역대학 (Figma Style Guide)
+
+> 출처: 디자인팀 Figma '통역대학 시안'의 Style Guide_통역대학(PC) › Color. 공식 컬러가이드(`color-guide.jpg`)에 있던 통역대학 색(#893e4b 계열)과 오렌지 세컨더리는 통역대학에 더 이상 쓰지 않는다. 통역대학 로고 PNG는 원본 그대로 쓴다.
+
+| 토큰 | 값 | Figma | 쓰는 곳 | 위 글자 |
+|---|---|---|---|---|
+| `{colors.college-primary}` | #65001e | Primary · Btn 1 | 버튼, 링크, 활성 탭, 히어로 · 배너 배경 | 흰색 (13.4:1) |
+| `{colors.college-primary-dark}` | #4d0017 | — (파생 톤) | 버튼 hover · pressed | 흰색 |
+| `{colors.college-secondary}` | #538aa7 | Secondary | 전환 CTA (입학 상담 · 설명회 신청), 장식 | 흰색 (3.8:1 — 13px 이하는 Bold) |
+| `{colors.college-tertiary}` | #2f4157 | Tertiary | 진한 배경 면, 아이콘 박스 | 흰색 (10.4:1) |
+| `{colors.college-quaternary}` | #4d6a4e | Quarternary | 장식, 아이콘 박스 | 흰색 (6.0:1) |
+| `{colors.college-sub-1}` | #ad9379 | Sub 1 | 장식 · 일러스트의 골드 포인트 | 진한 글자 (5.5:1) |
+| `{colors.college-sub-2}` | #2f4157 | Sub 2 | Figma 값이 Tertiary와 같다 | 흰색 |
+| `{colors.college-sub-3}` | #687157 | Sub 3 | 장식 · 구분 | 흰색 (5.1:1) |
+| `{colors.college-sub-4}` | #859662 | Sub 4 | 장식 · 구분 | 진한 글자 (5.0:1) |
+
+**그레이 · 글자색** — 통역대학 테마는 역할 색뿐 아니라 그레이 · 글자색 토큰도 아래 값으로 바꾼다 (`themes.itc-interpretation-college`).
+
+| 토큰 | 값 | Figma | 바뀌는 토큰 · 쓰는 곳 |
+|---|---|---|---|
+| `{colors.college-black}` | #212121 | Text 1 | `ink` — 제목 · 본문 |
+| `{colors.college-gray-5}` | #646464 | Text 2 · Line 1 · Btn 2 | `ink-secondary` · `ink-muted` — 보조 본문 · 캡션 (흰 배경 5.9:1) |
+| `{colors.college-gray-4}` | #a9a9a9 | Text 3 · Btn 3 | `ink-faint` — placeholder · 비활성 **전용** (2.4:1, 읽어야 하는 글자에는 쓰지 않는다) |
+| `{colors.college-gray-3}` | #bababa | Text 4 · Line 2 | `hairline-strong` — 입력 필드 보더 |
+| `{colors.college-gray-2}` | #d9d9d9 | Gray 2 | (역할 없음) |
+| `{colors.college-gray-1}` | #dddddd | Line 3 | `hairline` — 카드 보더 · 구분선 |
+| `{colors.college-gray-0}` | #f4f4f4 | Bg 2 | `canvas-soft` — 섹션 배경 |
+| #ffffff | — | Bg 1 · Text 5 | `canvas` (그대로) |
+
+- Figma에는 Text 1 · Black이 #000000으로 적혀 있지만 실제로 칠한 색(변수 `Neutral/BK`)은 #212121이다. 이 가이드는 #212121을 쓴다.
+- Figma의 Text 3 · Text 4(#a9a9a9 · #bababa)는 흰 배경 대비가 3:1에 못 미치므로 본문 · 캡션에 쓰지 않는다. 캡션도 `{colors.college-gray-5}`.
 
 ### Surface
 - **White** (`{colors.canvas}` / `{colors.surface}` — #ffffff): 기본 페이지 캔버스, 카드, 입력 필드.
@@ -631,7 +679,7 @@ ITC영어의 파란 면(히어로 밴드, 버튼, 배너, 말풍선, 과정 카�
 | ITC 주니어 (7~8세) | `{colors.program-junior}` #ffc000 | `{colors.ink}` |
 | ITC 통역스쿨 (12단계 스피킹, 대표 과정) | `{colors.program-speaking}` #00aaff | 흰색 16px 이상 |
 | 비즈 잉글리시 | `{colors.program-biz}` #0873ff | 흰색 |
-| ITC 통역대학 (2년 4학기) | `{colors.program-college}` #893e4b | 흰색 |
+| ITC 통역대학 (2년 4학기) | `{colors.program-college}` #65001e (통역대학 Primary) | 흰색 |
 
 - 단계색 · 과정색은 **구분 · 장식 전용**이다. 막대 그래프, 단계 라벨, 단계 머리 배경, 과정 카드 · 탭에만 쓰고, 버튼 · 링크는 그대로 `{colors.primary}` / `button-accent`를 쓴다.
 - 단계 라벨 · 번호 원처럼 작은 글자가 들어가는 면은 `-ink` 색 + 흰 글자, 막대 · 카드처럼 큰 면은 기본색을 쓴다.
@@ -642,13 +690,14 @@ ITC영어의 파란 면(히어로 밴드, 버튼, 배너, 말풍선, 과정 카�
 
 | 역할 | ITC영어 | ITC통역스쿨 | ITC통역대학 |
 |---|---|---|---|
-| primary (버튼 · 링크) | #0077d9 | #006581 | #893e4b |
-| primary-active (hover/pressed) | #0068c4 | #004b5e | #612839 |
-| brand-band (히어로 배경) | #0182ea | #0584a4 | #b44f57 |
-| accent (강조 CTA) | #ffaa00 + #1f1f1f 글자 | #ff9e00 + #000000 글자 | #ff9e00 + #000000 글자 |
+| primary (버튼 · 링크) | #0077d9 | #006581 | #65001e |
+| primary-active (hover/pressed) | #0068c4 | #004b5e | #4d0017 |
+| brand-band (히어로 배경) | #0182ea | #0584a4 | #65001e |
+| accent (강조 CTA) | #ffaa00 + #1f1f1f 글자 | #ff9e00 + #000000 글자 | #538aa7 + #ffffff 글자 |
 | CTA 모양 | `{rounded.full}` | `{rounded.md}` | `{rounded.md}` |
+| 그레이 · 글자색 | 기본값 | 기본값 | 통역대학 값 (`ink` #212121, `ink-secondary` · `ink-muted` #646464, `hairline` #dddddd, `canvas-soft` #f4f4f4 등) |
 
-> 통역 브랜드의 brand-band는 공식 가이드의 화이트 로고 배경(P-Light)과 동일하다.
+> 통역스쿨의 brand-band는 공식 가이드의 화이트 로고 배경(P-Light)과 같다. 통역대학은 Figma에 밝은 톤이 없으므로 Primary를 그대로 히어로 배경으로 쓴다.
 
 ## Typography
 
@@ -1208,7 +1257,7 @@ ITC영어의 핵심 아이덴티티를 직관적으로 전달하기 위해 **선
 ### Don't
 - 파란 배경 위 글자를 명도 대비 계산만 보고 검정 · 진회색으로 바꾸지 않는다.
 - 오렌지 · 노랑 면(`{colors.brand-orange}`, `{colors.accent}`, `{colors.program-junior}`)에 흰 글자를 쓰지 않는다 — 항상 `{colors.on-accent}`.
-- 통역스쿨 · 통역대학 화면에 ITC영어 블루나 그린을 섞지 않는다 (브랜드 혼동). 세 브랜드의 프라이머리를 한 화면에서 섞지 않는다. 예외: 통역스쿨 화면의 대표 캐릭터 본체 색, ITC영어 커리큘럼 맵의 과정 구분색(`program-*`).
+- 통역스쿨 · 통역대학 화면에 ITC영어 블루나 그린을 섞지 않는다 (브랜드 혼동). 세 브랜드의 프라이머리를 한 화면에서 섞지 않는다. 예외: 통역스쿨 화면의 대표 캐릭터 본체 색, ITC영어 커리큘럼 맵의 과정 구분색(`program-*`). 통역대학 팔레트의 스틸 블루(`{colors.college-secondary}`) · 그린(`{colors.college-quaternary}`)은 통역대학 고유색이므로 통역대학 화면에 쓴다.
 - 단계색 · 과정색으로 버튼 · 링크를 칠하지 않는다.
 - 입력 필드를 알약형으로 만들지 않는다 — 필드는 `{rounded.md}`.
 - 진하고 짧은 그림자(`0 2px 4px rgba(0,0,0,0.3)` 같은)를 쓰지 않는다.

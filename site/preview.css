@@ -98,8 +98,9 @@ button, input { font:inherit; letter-spacing:inherit; }
   color:#16181b;
   background:#ffcb00;
   padding:5px 12px;
-  border-radius:var(--itc-radius-full);
-  white-space:nowrap;
+  border-radius:var(--itc-radius-lg);
+  line-height:1.35;
+  min-width:0;
 }
 .seg-label {
   font-size:12px;

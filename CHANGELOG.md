@@ -8,9 +8,24 @@
 
 ## [Unreleased]
 
+> 통역대학 브랜드 컬러 교체가 있으므로 다음 버전은 **2.0.0**입니다.
+
 ### Changed
+- **ITC통역대학 팔레트를 Figma '통역대학 시안' Style Guide 기준으로 교체**
+  - Primary `#893e4b` → `#65001e`. 테마의 primary · brand-band, 커리큘럼 과정색 `program-college`(+ `-ink`, 과정 틴트)까지 모두 바꿈
+  - 강조 CTA(accent)를 통역 공통 오렌지 `#ff9e00`(검정 글자)에서 Secondary 스틸 블루 `#538aa7`(흰 글자)로
+  - 통역대학 테마는 그레이 · 글자색도 Figma 값으로 바꿈 (`ink` #212121, `ink-secondary` · `ink-muted` #646464, `ink-faint` #a9a9a9, `hairline` #dddddd, `hairline-strong` #bababa, `canvas-soft` #f4f4f4)
+  - 틴트 · 장식색(`tint-*`, `deco-*`)을 새 팔레트로
+- `interp-secondary` 계열은 이제 통역스쿨 전용
+- 미리보기 Neutrals 패널이 현재 테마의 값을 보여 줌
 - 미리보기 Colors의 'Brand · 공식 컬러가이드'를 Theme roles와 같은 스와치 카드(색 · 이름 · hex · 용도)로 바꿈. 칩 글자는 그 배경에 쓰는 글자색
 - 미리보기 스와치 칩 글자를 16px로 키움 (스카이 블루 위 흰 글자 16px 이상 규칙에 맞춤)
+
+### Added
+- 통역대학 색 토큰 `college-secondary` · `college-tertiary` · `college-quaternary` · `college-sub-1~4` · `college-gray-0~5` · `college-black` (`--itc-college-*`)
+
+### Removed
+- `college-primary-light` (`--itc-college-primary-light`) — 새 팔레트에 밝은 톤이 없어 삭제. 히어로 배경은 `college-primary`를 씀
 
 ## [1.1.0] - 2026-12-08
 
